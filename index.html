@@ -3,589 +3,647 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Afrisoft builds intelligent products for learning, live broadcasting and play—created in Malawi for every frontier.">
-  <meta name="theme-color" content="#ffffff">
-  <title>Afrisoft — Technology Made for Every Frontier</title>
+  <meta name="theme-color" content="#090b0f">
+  <meta name="description" content="LivCast is multi-camera church live streaming software for Windows and Android, with an offline 66-book KJV Bible, USB and Wi-Fi Android phone cameras, Scribes lyric slides, and up to six RTMP destinations. One-time plans start at $19.">
   <link rel="canonical" href="https://afrisoft.store/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="LivCast — Multi-Camera Church Live Streaming Software for Windows &amp; Android">
+  <meta property="og:description" content="Multi-camera church streaming for Windows and Android, with an offline 66-book KJV Bible, USB and Wi-Fi phone cameras, Scribes slides, and up to six RTMP destinations. One-time plans start at $19.">
+  <title>LivCast — Multi-Camera Church Live Streaming Software for Windows &amp; Android</title>
+  <script type="application/ld+json">{
+    "@context":"https://schema.org",
+    "@graph":[
+      {"@type":"SoftwareApplication","name":"LivCast Studio","applicationCategory":"MultimediaApplication","operatingSystem":"Windows","description":"Windows church live production control room with offline 66-book KJV Bible, Scribes slides, camera inputs, local recording and up to six RTMP destinations.","offers":{"@type":"Offer","price":"49","priceCurrency":"USD","url":"https://afrisoft.store/#pricing"}},
+      {"@type":"SoftwareApplication","name":"LivCast Camera & Director","applicationCategory":"MultimediaApplication","operatingSystem":"Android","description":"Android phone camera and 4-channel director apps for multi-camera church live streaming.","offers":{"@type":"AggregateOffer","lowPrice":"0","highPrice":"19","priceCurrency":"USD","offerCount":"2","url":"https://afrisoft.store/#pricing"}},
+      {"@type":"SoftwareApplication","name":"LivCast Pro Bundle","applicationCategory":"MultimediaApplication","operatingSystem":"Windows, Android","description":"One-time bundle combining LivCast Studio with the full LivCast Camera and Director toolkit.","offers":{"@type":"Offer","price":"59","priceCurrency":"USD","url":"https://afrisoft.store/#pricing"}},
+      {"@type":"SoftwareApplication","name":"LivCast Mini Pro","applicationCategory":"MultimediaApplication","operatingSystem":"Android","description":"Free Android starter tier with camera up to 720p at 30fps and one-channel Director basics.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","url":"https://afrisoft.store/#pricing"}}
+    ]
+  }</script>
+  <script type="application/ld+json">{
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {"@type":"Question","name":"How many platforms can LivCast Studio stream to?","acceptedAnswer":{"@type":"Answer","text":"LivCast Studio can send the Program output to up to six enabled destinations at once, including supported platform presets and custom RTMP."}},
+      {"@type":"Question","name":"Does LivCast Studio include recording?","acceptedAnswer":{"@type":"Answer","text":"Yes. LivCast Studio includes local recording, whether you are live or offline."}},
+      {"@type":"Question","name":"Are LivCast licenses a subscription?","acceptedAnswer":{"@type":"Answer","text":"No. LivCast pricing is one-time with no monthly fees. Regional PPP discounts are applied automatically at checkout."}}
+    ]
+  }</script>
+  <link rel="icon" href="assets/livcast-icon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
   <style>
-    :root {
-      --ink: #16171c;
-      --muted: #626673;
-      --line: #e9e9ee;
-      --paper: #ffffff;
-      --soft: #f7f6f8;
-      --blue: #1268f3;
-      --blue-dark: #0755d6;
-      --purple: #7128df;
-      --purple-dark: #4a14c4;
-      --night: #121419;
-      --night-2: #1b1e25;
-      --orange: #ff6535;
-      --green: #159d74;
-      --shadow: 0 18px 54px rgba(34, 39, 53, .10);
-      --radius: 28px;
-      --max: 1240px;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: var(--paper);
-      font-family: "Manrope", sans-serif;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
-    }
-    body.menu-open { overflow: hidden; }
-    img { display: block; width: 100%; }
-    button, input, select, textarea { font: inherit; }
-    button, a { -webkit-tap-highlight-color: transparent; }
-    a { color: inherit; text-decoration: none; }
-    :focus-visible { outline: 3px solid rgba(18, 104, 243, .34); outline-offset: 4px; }
-
-    .skip-link {
-      position: fixed; left: 18px; top: -80px; z-index: 1000;
-      padding: 10px 16px; color: white; background: var(--ink); border-radius: 10px;
-    }
-    .skip-link:focus { top: 18px; }
-    .shell { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
-    .display { font-family: "Space Grotesk", sans-serif; letter-spacing: -.05em; }
-
-    .site-header {
-      position: fixed; z-index: 100; top: 22px; left: 50%; transform: translateX(-50%);
-      width: min(var(--max), calc(100% - 48px));
-      background: rgba(255, 255, 255, .92); border: 1px solid rgba(26, 30, 40, .06);
-      box-shadow: 0 12px 34px rgba(31, 38, 57, .10); border-radius: 999px;
-      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    }
-    .nav-wrap { min-height: 72px; padding: 0 18px 0 28px; display: flex; align-items: center; gap: 28px; }
-    .brand {
-      margin-right: auto; font-family: "Space Grotesk", sans-serif; font-size: 22px;
-      font-weight: 700; letter-spacing: .18em; color: var(--blue);
-    }
-    .desktop-nav { display: flex; align-items: center; gap: 8px; }
-    .nav-link, .dropdown-toggle {
-      min-height: 44px; display: inline-flex; align-items: center; gap: 8px;
-      padding: 0 15px; border: 0; border-radius: 999px; background: transparent;
-      color: #353842; font-size: 14px; font-weight: 600; cursor: pointer;
-    }
-    .nav-link:hover, .dropdown-toggle:hover { background: #f3f5f9; color: var(--blue-dark); }
-    .nav-dropdown { position: relative; }
-    .dropdown-menu {
-      position: absolute; top: calc(100% + 12px); left: 0; width: 230px; padding: 10px;
-      border: 1px solid var(--line); border-radius: 18px; background: white; box-shadow: var(--shadow);
-      opacity: 0; visibility: hidden; transform: translateY(-8px); transition: .2s ease;
-    }
-    .nav-dropdown.open .dropdown-menu { opacity: 1; visibility: visible; transform: translateY(0); }
-    .dropdown-menu a { display: flex; gap: 11px; align-items: center; padding: 11px 12px; border-radius: 12px; font-size: 13px; font-weight: 650; }
-    .dropdown-menu a:hover { background: #f5f7fb; color: var(--blue-dark); }
-    .header-cta, .primary-btn, .secondary-btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      min-height: 48px; padding: 0 22px; border: 0; border-radius: 999px;
-      font-weight: 700; font-size: 14px; cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
-    }
-    .header-cta, .primary-btn { color: white; background: var(--blue); box-shadow: 0 10px 24px rgba(18, 104, 243, .24); }
-    .header-cta:hover, .primary-btn:hover { background: var(--blue-dark); transform: translateY(-2px); box-shadow: 0 14px 30px rgba(18, 104, 243, .28); }
-    .secondary-btn { color: var(--ink); background: white; border: 1px solid var(--line); }
-    .secondary-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(25, 29, 40, .10); }
-    .menu-toggle { display: none; width: 46px; height: 46px; border: 0; border-radius: 50%; color: var(--ink); background: #f2f4f8; cursor: pointer; }
-
-    .mobile-panel {
-      display: none; position: fixed; z-index: 99; inset: 0; padding: 118px 24px 32px;
-      background: rgba(255, 255, 255, .98); overflow-y: auto;
-    }
-    .mobile-panel.open { display: block; }
-    .mobile-panel a { display: flex; align-items: center; justify-content: space-between; padding: 17px 4px; border-bottom: 1px solid var(--line); font: 700 24px/1.2 "Space Grotesk", sans-serif; }
-    .mobile-panel .primary-btn { margin-top: 28px; color: white; justify-content: center; font: 700 14px/1 "Manrope", sans-serif; }
-
-    .hero { min-height: clamp(550px, 44vw, 680px); padding: 110px 0 16px; overflow: hidden; background: white; }
-    .hero-grid { min-height: clamp(420px, 34vw, 520px); display: grid; grid-template-columns: .82fr 1.18fr; align-items: center; position: relative; }
-    .hero-copy { position: relative; z-index: 2; padding-left: 4px; }
-    .eyebrow { margin: 0 0 18px; color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
-    .hero h1 { max-width: 570px; margin: 0; font-size: clamp(56px, 6.5vw, 92px); line-height: .98; font-weight: 600; }
-    .accent { color: var(--purple); }
-    .hero-copy > p:not(.eyebrow) { max-width: 480px; margin: 28px 0 30px; color: var(--muted); font-size: clamp(16px, 1.5vw, 20px); }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .hero-visual { position: absolute; right: -5vw; bottom: -20px; width: clamp(470px, 54vw, 730px); margin: 0; }
-    .hero-visual img { max-height: 620px; object-fit: contain; object-position: right bottom; }
-    .trust-row { display: flex; align-items: center; gap: 20px; margin-top: 32px; color: #767b87; font-size: 12px; font-weight: 700; }
-    .trust-row span { display: inline-flex; align-items: center; gap: 8px; }
-    .trust-row i { color: var(--green); }
-
-    .products { padding: 28px 0 112px; }
-    .product-card { padding: clamp(28px, 5vw, 64px); border-radius: var(--radius); overflow: hidden; scroll-margin-top: 110px; }
-    .product-card + .product-card { margin-top: 24px; }
-    .kuphanda-card { background: #f7f5f7; }
-    .livcast-card { color: white; background: var(--night); }
-    .product-head { display: flex; align-items: center; gap: 24px; margin-bottom: 38px; }
-    .product-mark { display: inline-flex; align-items: center; gap: 11px; font: 600 25px/1 "Space Grotesk", sans-serif; }
-    .product-mark i { width: 34px; height: 34px; display: grid; place-items: center; color: var(--purple); }
-    .kuphanda-card .product-mark { color: var(--purple-dark); }
-    .livcast-card .product-mark i { color: #1687ff; }
-    .product-tabs { margin-left: auto; display: flex; flex-wrap: wrap; gap: 4px; }
-    .product-tab { position: relative; padding: 10px 14px 13px; border: 0; color: #555a65; background: transparent; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .livcast-card .product-tab { color: #bfc4ce; }
-    .product-tab::after { content: ""; position: absolute; height: 2px; left: 14px; right: 14px; bottom: 5px; background: transparent; }
-    .product-tab.active { color: var(--ink); }
-    .product-tab.active::after { background: var(--purple); }
-    .livcast-card .product-tab.active { color: white; }
-    .livcast-card .product-tab.active::after { background: #1687ff; }
-    .product-grid { display: grid; grid-template-columns: .78fr 1.22fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
-    .product-copy h2 { margin: 0 0 24px; color: var(--purple-dark); font-size: clamp(50px, 6vw, 86px); line-height: .98; font-weight: 600; white-space: nowrap; }
-    .livcast-card .product-copy h2 { color: #1687ff; }
-    .product-copy h3 { margin: 0 0 20px; max-width: 520px; font-size: clamp(32px, 4vw, 55px); line-height: 1.06; font-weight: 500; }
-    .product-copy p { max-width: 480px; margin: 0 0 28px; color: #666b76; font-size: 16px; }
-    .livcast-card .product-copy p { color: #b9bec8; }
-    .tab-feedback { min-height: 45px; }
-    .product-image { height: clamp(460px, 38vw, 540px); overflow: hidden; border-radius: 26px; background: #e7e8eb; }
-    .product-image img { height: 100%; object-fit: cover; transition: opacity .28s ease, transform .55s ease; }
-    .product-image img.switching { opacity: 0; transform: scale(1.015); }
-    .product-image img.fit-contain { object-fit: contain; padding: 12px; background: #eef0f4; }
-    .kuphanda-card .product-image img { object-position: 52% center; }
-    .livcast-card .product-image { height: clamp(360px, 30vw, 430px); }
-    .livcast-card .product-image img { object-position: center; }
-    .feature-row { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 34px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.13); }
-    .feature { min-height: 118px; padding: 0 24px; border-left: 1px solid rgba(255,255,255,.14); }
-    .feature:first-child { padding-left: 0; border-left: 0; }
-    .feature i { color: #1687ff; font-size: 24px; }
-    .feature h4 { margin: 11px 0 5px; font-size: 14px; }
-    .feature p { margin: 0; color: #aeb4bf; font-size: 12px; line-height: 1.45; }
-
-    .about { padding: 112px 0; }
-    .about-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: center; }
-    .about h2 { margin: 0 0 22px; font-size: clamp(44px, 5vw, 72px); line-height: 1.02; font-weight: 600; }
-    .about-copy > p { color: var(--muted); font-size: 18px; }
-    .about-copy .secondary-btn { margin-top: 12px; }
-    .values { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
-    .value { min-height: 178px; padding: 26px; border: 1px solid var(--line); border-radius: 20px; background: white; }
-    .value i { color: var(--blue); font-size: 24px; }
-    .value h3 { margin: 25px 0 8px; font: 600 20px/1.15 "Space Grotesk", sans-serif; }
-    .value p { margin: 0; color: var(--muted); font-size: 13px; }
-
-    .contact { padding: 28px 0 80px; scroll-margin-top: 96px; }
-    .contact-card { display: grid; grid-template-columns: .86fr 1.14fr; gap: 52px; padding: clamp(30px, 5vw, 64px); color: white; border-radius: var(--radius); background: var(--blue); }
-    .contact-copy h2 { margin: 0 0 18px; font-size: clamp(44px, 5vw, 74px); line-height: 1; font-weight: 600; }
-    .contact-copy p { max-width: 450px; margin: 0; color: rgba(255,255,255,.78); }
-    .contact-copy .contact-direct { margin-top: 24px; color: white; font-size: 14px; font-weight: 700; }
-    .contact-direct a { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; color: white; text-decoration: underline; text-underline-offset: 4px; }
-    .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .field { display: grid; gap: 7px; }
-    .field.full { grid-column: 1 / -1; }
-    .field label { color: rgba(255,255,255,.84); font-size: 12px; font-weight: 700; }
-    .field input, .field select, .field textarea { width: 100%; padding: 14px 16px; border: 1px solid rgba(255,255,255,.32); border-radius: 12px; color: white; background: rgba(255,255,255,.12); outline: 0; }
-    .field input::placeholder, .field textarea::placeholder { color: rgba(255,255,255,.6); }
-    .field select option { color: var(--ink); background: white; }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color: white; background: rgba(255,255,255,.18); }
-    .contact-form .secondary-btn { justify-self: start; margin-top: 4px; }
-    .contact-form .secondary-btn:disabled { opacity: .68; cursor: wait; transform: none; }
-    .form-success { display: none; grid-column: 1 / -1; align-items: center; gap: 9px; padding: 13px 15px; border-radius: 12px; color: white; background: rgba(0,0,0,.16); font-size: 13px; font-weight: 700; }
-    .form-success.show { display: flex; }
-    .form-error { display: none; grid-column: 1 / -1; align-items: center; gap: 9px; padding: 13px 15px; border-radius: 12px; color: white; background: rgba(112,0,26,.38); font-size: 13px; font-weight: 700; }
-    .form-error.show { display: flex; }
-
-    footer { padding: 36px 0 46px; border-top: 1px solid var(--line); }
-    .footer-row { display: flex; align-items: center; gap: 26px; }
-    .footer-brand { font: 700 18px/1 "Space Grotesk", sans-serif; letter-spacing: .16em; color: var(--blue); }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; margin-left: auto; color: var(--muted); font-size: 12px; font-weight: 700; }
-    .socials { display: flex; gap: 8px; }
-    .socials a { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; }
-    .socials a:hover { color: white; background: var(--ink); }
-
-    .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.visible { opacity: 1; transform: none; }
-
-    @media (max-width: 820px) {
-      .desktop-nav, .header-cta { display: none; }
-      .menu-toggle { display: grid; place-items: center; }
-      .nav-wrap { min-height: 66px; }
-      .hero { min-height: auto; padding-top: 130px; }
-      .hero-grid { min-height: 690px; grid-template-columns: 1fr; }
-      .hero-copy { max-width: 620px; }
-      .hero-visual { position: absolute; right: -18%; bottom: -22px; width: 86%; opacity: .92; z-index: 0; }
-      .hero-copy > p:not(.eyebrow) { max-width: 410px; }
-      .product-grid { grid-template-columns: 1fr; }
-      .product-image { min-height: 460px; }
-      .product-image img { min-height: 460px; }
-      .feature-row { grid-template-columns: 1fr 1fr; row-gap: 24px; }
-      .feature:nth-child(3) { padding-left: 0; border-left: 0; }
-      .about-grid, .contact-card { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 700px) {
-      .shell, .site-header { width: min(100% - 28px, var(--max)); }
-      .site-header { top: 12px; }
-      .nav-wrap { padding: 0 10px 0 18px; }
-      .brand { font-size: 17px; }
-      .hero { padding-top: 112px; }
-      .hero-grid { min-height: 720px; align-items: start; padding-top: 38px; }
-      .hero h1 { font-size: clamp(48px, 14vw, 70px); }
-      .hero-copy > p:not(.eyebrow) { font-size: 15px; max-width: 92%; }
-      .hero-visual { width: 126%; right: -47%; bottom: -2px; }
-      .hero-actions .secondary-btn { display: none; }
-      .trust-row { max-width: 200px; flex-direction: column; align-items: flex-start; gap: 8px; }
-      .products { padding-bottom: 72px; }
-      .product-card { border-radius: 22px; }
-      .product-head { align-items: flex-start; flex-direction: column; margin-bottom: 26px; }
-      .product-tabs { width: 100%; margin-left: 0; flex-wrap: nowrap; gap: 0; padding-bottom: 3px; }
-      .product-tab { flex: 1 1 auto; padding: 10px 6px 13px; white-space: nowrap; font-size: 10.5px; }
-      .product-tab::after { left: 6px; right: 6px; }
-      .product-copy h2 { font-size: 52px; }
-      .product-copy h2 { white-space: normal; }
-      .product-copy h3 { font-size: 34px; }
-      .product-image { height: 360px; }
-      .livcast-card .product-image { height: 300px; }
-      .feature-row { grid-template-columns: 1fr; }
-      .feature, .feature:nth-child(3) { min-height: auto; padding: 18px 0; border-left: 0; border-top: 1px solid rgba(255,255,255,.12); }
-      .feature:first-child { border-top: 0; }
-      .about { padding: 76px 0; }
-      .values { grid-template-columns: 1fr; }
-      .contact-form { grid-template-columns: 1fr; }
-      .footer-row { align-items: flex-start; flex-direction: column; }
-      .footer-links { margin-left: 0; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
-      .reveal { opacity: 1; transform: none; }
-    }
+    :root{--bg:#10130d;--panel:#182016;--ink:#f6f4ec;--muted:#d2d0c7;--line:#ffffff24;--red:#c5d0b8;--paper:#edf1e8;--dark:#182016;--gold:#e5bf79;--max:1160px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "DM Sans",Arial,sans-serif}body.menu-open{overflow:hidden}a{color:inherit;text-decoration:none}img,video{display:block;max-width:100%}button{font:inherit;color:inherit}.shell{width:min(var(--max),calc(100% - 52px));margin:auto}h1,h2,h3{font-family:"Space Grotesk",sans-serif;letter-spacing:-.045em}.eyebrow{margin:0 0 18px;color:#ff7588;font-size:11px;font-weight:700;letter-spacing:.17em;text-transform:uppercase}.section{padding:100px 0}.section-title{max-width:730px;margin:0;font-size:clamp(40px,6vw,70px);line-height:1.02}.section-copy{max-width:610px;color:var(--muted);font-size:17px;line-height:1.8}.nav{position:absolute;z-index:5;inset:0 0 auto;border-bottom:1px solid #ffffff22}.nav-inner{height:76px;display:flex;align-items:center;gap:35px}.brand{width:140px;flex:none}.brand img{width:100%;height:auto}.nav-links{display:flex;align-items:center;gap:26px;margin-left:auto;font-size:13px;font-weight:600;color:#e0e1e4}.nav-links a:hover,.nav-links a:focus-visible{color:#ff8999}.button{display:inline-flex;min-height:46px;align-items:center;justify-content:center;gap:9px;padding:0 20px;border:1px solid transparent;border-radius:5px;background:var(--red);color:white;font-size:13px;font-weight:700;transition:background .2s,transform .2s}.button:hover{background:#dc1d3d;transform:translateY(-1px)}.button.outline{border-color:#ffffff59;background:transparent}.button.support{background:var(--gold);color:#19140a}.button.support:hover{background:#f0ce8b}.menu-button{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#0b0d11;color:white}.mobile-nav{display:none}.skip{position:fixed;z-index:10;top:-70px;left:12px;padding:10px 14px;border-radius:4px;background:#fff;color:#111}.skip:focus{top:12px}
+    .hero{position:relative;min-height:760px;display:flex;align-items:end;isolation:isolate;overflow:hidden;background:#090b0f}.hero-video{position:absolute;z-index:-2;inset:0;width:100%;height:100%;object-fit:cover}.hero-shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#090b0fd9 0%,#090b0f8c 55%,#090b0f36 100%),linear-gradient(0deg,#090b0fe6 0%,transparent 62%)}.hero-content{padding:185px 0 90px}.hero h1{max-width:790px;margin:0;font-size:clamp(58px,8vw,100px);font-weight:600;line-height:.96}.hero h1 em{color:#ff536c;font-style:normal}.hero-copy{max-width:650px;margin:26px 0 30px;color:#e0e2e5;font-size:18px;line-height:1.75}.hero-actions{display:flex;flex-wrap:wrap;gap:11px}.hero-note{margin-top:32px;color:#d1d4d9;font-size:12px}.hero-note span{color:#ff8999;margin-right:7px}
+    .story-intro{background:var(--paper);color:#171a20}.story-intro .shell{display:grid;grid-template-columns:.75fr 1.25fr;gap:70px;align-items:start}.story-intro .eyebrow{color:#b5223d}.story-intro h2{margin:0;font-size:clamp(36px,5vw,58px);line-height:1.05}.story-intro p{margin:5px 0 0;color:#565d67;font-size:17px;line-height:1.85}
+    .journey{background:#10141b}.journey-head{display:grid;grid-template-columns:.9fr 1.1fr;gap:60px;align-items:end;margin-bottom:48px}.journey-head .section-copy{margin:0}.journey-list{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.journey-step{position:relative;padding:30px 27px 34px 0}.journey-step+.journey-step{padding-left:28px;border-left:1px solid var(--line)}.step-no{color:#ff6f83;font:600 12px "Space Grotesk";letter-spacing:.1em}.journey-step h3{margin:25px 0 9px;font-size:25px}.journey-step p{max-width:320px;margin:0;color:#b6bbc4;font-size:14px;line-height:1.8}
+    .apps{background:#f3f0ea;color:#171a20}.apps .eyebrow{color:#b5223d}.apps-head{max-width:750px;margin-bottom:42px}.apps-head .section-copy{color:#59606a}.app-pair{display:grid;grid-template-columns:1fr 1fr;gap:50px}.app{padding-top:23px;border-top:2px solid #1a1d23}.app-name{display:flex;align-items:center;gap:12px}.app-name i{color:#bd263e;font-size:18px}.app h3{margin:0;font-size:25px}.app-tag{margin:4px 0 11px;color:#7b4149;font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.app p{max-width:490px;margin:0;color:#535b65;font-size:14px;line-height:1.8}
+    .mini-pro{background:#10130d;color:#f6f4ec}.mini-pro-hero{position:relative;isolation:isolate;min-height:690px;display:flex;align-items:center;overflow:hidden;background:#303522}.mini-pro-image,.mini-pro-shade{position:absolute;z-index:-1;inset:0;width:100%;height:100%}.mini-pro-image{object-fit:cover;object-position:center 42%}.mini-pro-shade{background:linear-gradient(90deg,#10130def 0%,#10130dc4 40%,#10130d68 75%,#10130d4d 100%),linear-gradient(0deg,#10130d9c,transparent 65%)}.mini-pro-content{padding:130px 0 88px}.mini-pro-copy{max-width:700px}.mini-pro-eyebrow{margin:0 0 19px;color:#e5bf79;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}.mini-pro-title{max-width:750px;margin:0;font-size:clamp(55px,8.2vw,100px);line-height:.97;font-weight:600;letter-spacing:-.05em}.mini-pro-title span{color:#e5bf79}.mini-pro-lead{max-width:620px;margin:25px 0 28px;color:#f0eee8;font-size:clamp(16px,2vw,19px);line-height:1.8}.mini-pro-actions{display:flex;flex-wrap:wrap;gap:12px}.mini-pro-button{display:inline-flex;min-height:50px;align-items:center;justify-content:center;gap:9px;padding:0 20px;border:1px solid #e5bf79;border-radius:4px;background:#e5bf79;color:#17150e;font-size:13px;font-weight:700}.mini-pro-button:hover{background:#f0d49c}.mini-pro-button.outline{border-color:#ffffff9c;background:#10130d66;color:#fff}.mini-pro-button.outline:hover{background:#ffffff19}.mini-pro-note{margin:26px 0 0;color:#e1dfd8;font-size:12px}.mini-pro-note i{margin-right:7px;color:#e5bf79}.mini-pro-note a{text-decoration:underline;text-underline-offset:3px}.mini-pro-note a:hover{color:#e5bf79}.mini-pro-intro{padding:76px 0 82px;background:#f1eee7;color:#191b1b}.mini-pro-intro-grid{display:grid;grid-template-columns:.82fr 1.18fr;align-items:start;gap:60px}.mini-pro-intro h3{max-width:550px;margin:0;font-size:clamp(36px,5vw,58px);line-height:1.04;letter-spacing:-.05em}.mini-pro-intro .mini-pro-eyebrow{color:#9a682e}.mini-pro-intro-copy{margin:0;color:#545a57;font-size:16px;line-height:1.9}.mini-pro-features{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:42px}.mini-pro-feature{padding-top:19px;border-top:1px solid #bbb8af}.mini-pro-feature i{color:#9a682e}.mini-pro-feature h4{margin:12px 0 5px;font:600 18px "Space Grotesk",sans-serif}.mini-pro-feature p{margin:0;color:#555b57;font-size:13px;line-height:1.75}.mini-pro-workflow{margin-top:42px;padding:24px 26px;border:1px solid #aeb6a6;background:#f7f8f2;color:#182016}.mini-pro-workflow h3{margin:0 0 12px;font:600 21px "Space Grotesk",sans-serif;letter-spacing:-.03em}.mini-pro-workflow ol{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:0;padding-left:20px;color:#515a4d;font-size:13px;line-height:1.8}.mini-pro-workflow li{padding-left:4px}.mini-pro-workflow strong{color:#182016}.mini-pro-workflow>p{margin:17px 0 0;color:#596254;font-size:12px;line-height:1.75}
+    .program-preview{background:#182016}.homepage-cases-head{display:flex;justify-content:space-between;align-items:end;gap:44px;margin-bottom:30px;transition:opacity .2s ease,transform .2s ease}.homepage-cases-head.is-switching{opacity:.32;transform:translateY(5px)}.homepage-cases-title{max-width:700px;margin:0;font-size:clamp(40px,6vw,70px);line-height:1.02}.homepage-cases .eyebrow{color:#e5bf79;margin-bottom:13px}.homepage-cases-intro{max-width:470px;margin:0;color:#d2d0c7;font-size:16px;line-height:1.8}.homepage-cases-window{overflow:hidden;border:1px solid #ffffff2b;border-radius:8px;background:#10130d}.homepage-cases-track{display:flex;gap:18px;transition:transform .65s cubic-bezier(.22,.75,.25,1);will-change:transform}.homepage-case{flex:0 0 100%;display:grid;grid-template-columns:1.15fr .85fr;min-height:390px}.homepage-case img{width:100%;height:100%;min-height:390px;object-fit:cover}.homepage-case-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(24px,4vw,54px)}.homepage-case-label{margin:0 0 13px;color:#e5bf79;font-size:11px;font-weight:700;letter-spacing:.17em;text-transform:uppercase}.homepage-case-copy h3{margin:0;font:600 clamp(27px,3.5vw,42px)/1.08 "Space Grotesk",sans-serif;letter-spacing:-.045em}.homepage-case-copy p:last-child{max-width:420px;margin:17px 0 0;color:#d2d0c7;font-size:15px;line-height:1.8}.homepage-cases-controls{display:flex;align-items:center;gap:9px;margin-top:18px}.homepage-cases-controls button{display:grid;width:40px;height:40px;place-items:center;border:1px solid #ffffff3b;border-radius:50%;background:#ffffff08;color:#f6f4ec;cursor:pointer}.homepage-cases-controls button:hover{border-color:#e5bf79;color:#e5bf79}.homepage-cases-controls .dots{display:flex;gap:7px;margin:0 8px}.homepage-cases-controls .dot{width:8px;height:8px;padding:0;border:0;background:#ffffff50}.homepage-cases-controls .dot[aria-current="true"]{width:22px;border-radius:8px;background:#e5bf79}.homepage-cases-controls .pause{display:flex;width:auto;gap:8px;padding:0 14px;margin-left:auto;border-radius:22px;font-size:12px}
+    .studio-story{background:#090b0f}.studio-head{display:flex;justify-content:space-between;gap:50px;align-items:end;margin-bottom:40px}.studio-head .section-copy{max-width:460px;margin:0}.studio-layout{display:grid;grid-template-columns:.72fr 1.28fr;gap:30px;align-items:stretch}.studio-chapters{display:flex;flex-direction:column;border-top:1px solid var(--line)}.chapter{display:grid;grid-template-columns:42px 1fr;gap:12px;padding:20px 10px 20px 0;border-bottom:1px solid var(--line);text-align:left;background:none;border-left:0;border-right:0;border-top:0;cursor:pointer}.chapter-num{color:#ff7184;font:600 12px "Space Grotesk";padding-top:2px}.chapter strong{display:block;font-size:15px}.chapter small{display:block;margin-top:4px;color:#a4aab3;font-size:12px;line-height:1.55}.chapter[aria-selected="true"] strong{color:#ff9aaa}.chapter[aria-selected="true"]{padding-left:10px;background:#ffffff08}.studio-screen{position:relative;display:flex;align-items:center;justify-content:center;min-height:390px;margin:0;overflow:hidden;border:1px solid #ffffff27;background:#131720}.studio-screen img{width:100%;height:100%;max-height:560px;object-fit:contain}.studio-screen figcaption{position:absolute;left:14px;bottom:14px;padding:8px 11px;border:1px solid #ffffff25;border-radius:3px;background:#080a0ddf;color:#e5e6e9;font-size:11px}
+    .giving{padding:0;background:#eee9df;color:#171a20}.giving-grid{display:grid;grid-template-columns:1fr .72fr;gap:65px;align-items:center;padding:100px 0}.giving .eyebrow{color:#b5223d}.giving .section-copy{color:#59606a}.giving-cards{display:grid;gap:12px}.giving-box,.download-box{padding:24px;border:1px solid #d4cec2;background:#f7f4ef}.download-box h3{margin:0;font-size:23px}.download-box>p{margin:5px 0 15px;color:#626973;font-size:13px;line-height:1.7}.download-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.download-more{display:flex;min-height:44px;align-items:center;justify-content:center;gap:9px;margin-top:10px;padding:9px 14px;border:1px solid #171a20;border-radius:4px;color:#171a20;font-size:12px;font-weight:700;transition:background .2s,color .2s}.download-more:hover{background:#171a20;color:#fff}.download-buttons button,.download-app-link{min-height:48px;padding:8px 10px;border:1px solid #d4cec2;border-radius:4px;background:#e7e2d9;color:#6e737b;font-size:12px;font-weight:700;cursor:not-allowed;opacity:.86}.download-app-link{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 10px;border:1px solid #d4cec2;border-radius:4px;background:#f0e6d3;color:#352918;font-size:12px;font-weight:700}.download-app-link:hover{background:#e8d5b2}.download-app-link span{display:block;font-size:10px;font-weight:500;margin-top:2px}.download-buttons button span{display:block;font-size:10px;font-weight:500;margin-top:2px}.giving-box h3{margin:0;font-size:23px}.giving-box>p{color:#626973;font-size:13px;line-height:1.75}.method-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}.method-list span{padding:10px 12px;border:1px solid #ded9d0;color:#31363d;font-size:12px;font-weight:600}.payment-note{padding:13px;background:#e8e3da;color:#50565e;font-size:12px;line-height:1.65}    .donation-actions{display:grid;grid-template-columns:1fr;gap:9px;margin-top:13px}.donate-link{display:flex;min-height:46px;align-items:center;justify-content:center;gap:8px;padding:8px 10px;border-radius:4px;background:#f52849;color:#fff;text-align:center;font-size:13px;font-weight:700}.donate-link:hover{background:#dc1d3d}.donate-link.mwk{background:#a87b36;color:#fff}.donate-link.mwk:hover{background:#91682b}.payment-progress{margin:11px 0 0;color:#747b83;font-size:10px;letter-spacing:.08em;text-transform:uppercase}.mwk-label{margin:18px 0 -8px;color:#777d85;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}.payment-note strong{display:block;color:#22262c;margin-bottom:3px}.giving-box .payment-progress{margin:15px 0 0;color:#747b83;letter-spacing:.08em}
+    @media(max-width:900px){.pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pricing-card h3{min-height:0}.pricing-platform{min-height:0}}
+    .pricing{background:#151d15;color:#f6f4ec}.pricing-head{max-width:760px;margin-bottom:35px}.pricing-head .section-copy{margin-bottom:0}.pricing-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;align-items:stretch}.pricing-card{display:flex;flex-direction:column;padding:22px;border:1px solid #ffffff2b;border-radius:8px;background:#ffffff08}.pricing-card-featured{border-color:#e5bf79;background:#e5bf7910}.pricing-kicker{margin:0;color:#e5bf79;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.pricing-card h3{min-height:56px;margin:9px 0 0;font-size:22px;line-height:1.2}.pricing-price{margin:14px 0 0;font:600 34px/1.1 "Space Grotesk",sans-serif}.pricing-price span{font:500 12px "DM Sans",sans-serif;color:#c7c9c3}.pricing-platform{min-height:41px;margin:8px 0 0;color:#c5cbbf;font-size:12px}.pricing-card ul{flex:1;margin:15px 0 21px;padding-left:18px;color:#d2d0c7;font-size:12px;line-height:1.65}.pricing-card li+li{margin-top:7px}.pricing-cta{display:flex;min-height:44px;align-items:center;justify-content:center;padding:8px 12px;border-radius:4px;background:#e5bf79;color:#182016;font-size:12px;font-weight:700;text-align:center}.pricing-cta:hover{background:#f0d49c}.pricing-badge{align-self:flex-start;margin:-8px 0 8px;padding:5px 8px;border-radius:3px;background:#e5bf79;color:#182016;font-size:10px;font-weight:700}.pricing-note{margin:20px 0 0;color:#c5cbbf;font-size:12px}.pricing-checkout-note{margin:8px 0 0;color:#c5cbbf;font-size:12px}.pricing-checkout-note a{text-decoration:underline;text-underline-offset:2px}.comparison-page-link{display:inline-block;margin-top:12px;color:#f0d398;font-size:11px;text-decoration:underline;text-underline-offset:3px}
+    .faq{background:#10141b}.faq-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:65px}.faq-list details{padding:17px 0;border-top:1px solid var(--line)}.faq-list details:last-child{border-bottom:1px solid var(--line)}.faq-list summary{display:flex;min-height:44px;align-items:center;justify-content:space-between;gap:20px;list-style:none;cursor:pointer;font-weight:600;font-size:14px}.faq-list summary::-webkit-details-marker{display:none}.faq-list summary::after{content:"+";color:#ff7184;font-size:20px}.faq-list details[open] summary::after{content:"−"}.faq-list p{max-width:650px;margin:12px 0 0;color:#aeb4be;font-size:13px;line-height:1.8}
+    .footer{padding:58px 0 25px;background:#07080b}.footer-top{display:flex;justify-content:space-between;align-items:end;gap:24px;padding-bottom:40px}.footer-top h2{margin:0;font-size:clamp(40px,6vw,68px);line-height:1.02}.footer-bottom{display:flex;align-items:center;gap:23px;padding-top:19px;border-top:1px solid var(--line);color:#9298a1;font-size:12px}.footer-bottom .brand{margin-right:auto;width:125px}.footer-bottom .brand img{display:block;width:100%;height:auto}.footer-bottom .youtube-link{display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;line-height:1}.footer-bottom .youtube-link img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+    @media(max-width:850px){.homepage-cases-head{display:grid;gap:18px}.homepage-cases-intro{max-width:640px}.nav-links,.nav-cta{display:none}.menu-button{display:block;margin-left:auto;flex:none}.mobile-nav{display:flex;position:fixed;z-index:4;inset:0;padding:100px 26px 30px;background:#090b0f;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .25s,visibility .25s}.mobile-nav.open{transform:none;visibility:visible}.mobile-nav a{padding:16px 0;border-bottom:1px solid var(--line);font:600 21px "Space Grotesk"}.mobile-nav .give-link{color:#ff8394}.story-intro .shell,.journey-head,.studio-head,.giving-grid,.faq-layout{display:grid;grid-template-columns:1fr;gap:22px}.app-pair{gap:30px}.studio-head{display:grid}.studio-layout{grid-template-columns:.8fr 1.2fr;gap:18px}.journey-head{margin-bottom:30px}.mini-pro-intro-grid{grid-template-columns:1fr;gap:22px}}
+    @media(max-width:850px){.footer-contact{grid-template-columns:1fr;gap:22px}}
+    @media(max-width:600px){.homepage-cases-controls>button:not(.dot){display:none}.homepage-case{grid-template-columns:1fr;grid-template-rows:230px auto;min-height:0}.homepage-case img{height:230px;min-height:230px}.homepage-case-copy{padding:24px}.homepage-case-copy h3{font-size:32px}.homepage-case-copy p:last-child{font-size:14px;margin-top:11px}.shell{width:calc(100% - 32px)}.nav-inner{height:68px}.brand{width:126px}.hero{min-height:730px}.hero-content{padding:135px 0 48px}.hero h1{font-size:clamp(49px,12vw,68px)}.hero-copy{font-size:16px;line-height:1.7}.hero-actions .button{min-height:48px}.section{padding:64px 0}.giving{padding:0}.giving-grid{padding:64px 0}.story-intro .shell{gap:20px}.story-intro h2,.section-title{font-size:42px}.story-intro p,.section-copy{font-size:15px}.journey-list{grid-template-columns:1fr}.journey-step,.journey-step+.journey-step{padding:22px 0;border-left:0}.journey-step+.journey-step{border-top:1px solid var(--line)}.journey-step h3{margin:12px 0 6px}.app-pair{grid-template-columns:1fr;gap:28px}.studio-layout{grid-template-columns:1fr}.studio-chapters{order:2}.studio-screen{min-height:250px}.studio-screen img{max-height:350px}.preview-head{gap:10px}.preview-frame{border-radius:5px}.preview-caption{align-items:flex-start;flex-direction:column;gap:5px;padding:12px}.preview-caption a{display:inline-flex;align-items:center;gap:6px;min-height:36px}.giving-grid{gap:28px}.method-list{grid-template-columns:1fr 1fr}.footer-top{align-items:start;flex-direction:column}.footer-contact{padding:26px 0}.footer-contact-list{grid-template-columns:1fr}.footer-bottom{flex-wrap:wrap;gap:16px}.footer-bottom .brand{width:112px}.footer-bottom>*:not(.brand){margin-right:3px}.mini-pro-hero{min-height:760px;align-items:end}.mini-pro-image{object-position:58% center}.mini-pro-shade{background:linear-gradient(0deg,#10130df5 0%,#10130dc9 45%,#10130d47 100%)}.mini-pro-content{padding:145px 0 52px}.mini-pro-title{font-size:clamp(49px,11.5vw,76px)}.mini-pro-lead{font-size:16px;line-height:1.7}.mini-pro-intro{padding:64px 0}.mini-pro-intro-grid{gap:20px}.mini-pro-intro h3{font-size:42px}.mini-pro-intro-copy{font-size:15px}.mini-pro-features{grid-template-columns:1fr;gap:16px;margin-top:32px}.mini-pro-workflow{margin-top:30px;padding:20px}.mini-pro-workflow ol{grid-template-columns:1fr;gap:10px}.mini-pro-feature{display:grid;grid-template-columns:25px 1fr;column-gap:10px}.mini-pro-feature i{grid-row:1/3;padding-top:14px}.mini-pro-feature h4{margin:10px 0 0}.mini-pro-feature p{grid-column:2}}
+    @media(max-width:380px){.shell{width:calc(100% - 28px)}.hero{min-height:700px}.hero-content{padding-top:120px}.hero h1{font-size:48px}.hero-actions{align-items:stretch;flex-direction:column}.hero-actions .button{width:100%}.story-intro h2,.section-title{font-size:38px}.download-buttons{grid-template-columns:1fr}.donation-actions{grid-template-columns:1fr}.method-list{grid-template-columns:1fr}.mini-pro-hero{min-height:720px}.mini-pro-title{font-size:48px}.mini-pro-actions{align-items:stretch;flex-direction:column}.mini-pro-button{width:100%}.mini-pro-intro h3{font-size:38px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition-duration:.01ms!important}}
+    body{background:#10130d}
+    .eyebrow{color:#c7d2bb}
+    .nav-links a:hover,.nav-links a:focus-visible{color:#d3dec7}
+    .button:hover{background:#aebd9f}
+    .menu-button{background:#10130d}
+    .mobile-nav{background:#10130d}
+    .mobile-nav .give-link{color:#d3dec7}
+    .hero{background:#10130d}
+    .hero-shade{background:linear-gradient(90deg,#10130de8 0%,#10130dbd 55%,#10130d52 100%),linear-gradient(0deg,#10130df2 0%,transparent 62%)}
+    .hero h1 em{color:#e5bf79}
+    .hero-note span{color:#d3dec7}
+    .story-intro{background:#edf1e8;color:#182016}
+    .story-intro .eyebrow,.apps .eyebrow{color:#657653}
+    .story-intro p{color:#515a4d}
+    .journey,.program-preview,.faq{background:#182016}
+    .step-no,.chapter-num,.faq-list summary::after{color:#c7d2bb}
+    .journey-step p,.faq-list p{color:#d2d0c7}
+    .apps{background:#e8eee3;color:#182016}
+    .apps-head .section-copy{color:#515a4d}
+    .app{border-color:#68745d}
+    .app-name i{color:#738263}
+    .app-tag{color:#667653}
+    .app p{color:#515a4d}
+    .preview-caption a{color:#d3dec7}
+    .studio-story{background:#10130d}
+    .chapter[aria-selected="true"] strong{color:#e5bf79}
+    .studio-screen{background:#182016}
+    .giving{background:#e8eee3;color:#182016}
+    .giving .eyebrow{color:#657653}
+    .giving .section-copy{color:#515a4d}
+    .giving-grid{grid-template-columns:1fr 1fr;gap:22px 36px;align-items:stretch;padding:84px 0}
+    .support-intro{align-self:center;padding:12px 0}
+    .support-intro .section-title{max-width:560px}
+    .support-intro .section-copy{max-width:490px}
+    .giving-box,.download-box{border:1px solid #d5ddcf;border-radius:14px;background:#f8faf6;box-shadow:0 14px 40px #26311e0c}
+    .giving-box{align-self:center;padding:27px}
+    .giving-box h3,.download-box h3{font-size:23px;letter-spacing:-.02em}
+    .giving-box>p,.download-box>p{color:#626c5c}
+    .giving-box .donation-actions{margin-top:20px;gap:10px}
+    .giving-box .donate-link{min-height:48px;border-radius:7px;background:#596e49}
+    .giving-box .donate-link.mwk{background:#9a7942}
+    .giving-box .contact-actions{margin-top:12px}
+    .download-box{grid-column:1/-1;padding:30px}
+    .download-box-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:22px}
+    .download-box-head .eyebrow{margin-bottom:8px}
+    .download-box-head h3{margin:0;font-size:30px}
+    .download-box-head p{max-width:440px;margin:0;font-size:13px;line-height:1.65}
+    .download-products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .download-product{display:grid;grid-template-columns:54px 1fr auto;align-items:center;gap:16px;min-height:126px;padding:20px;border:1px solid #dce3d7;border-radius:10px;background:#fff}
+    .download-product-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:13px;background:#edf2e9;color:#657951;font-size:23px}
+    .windows-icon{display:inline-block;width:20px;height:20px;object-fit:contain;vertical-align:middle;flex:none}
+    .download-product-icon .windows-icon{width:34px;height:34px}
+    .download-product h4{margin:0 0 5px;font:700 17px "Space Grotesk",sans-serif;color:#182016}
+    .download-product p{margin:0;color:#626c5c;font-size:12px;line-height:1.55}
+    .download-product .download-status{display:inline-block;margin-top:8px;color:#7c866f;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+    .download-product .download-link{display:inline-flex;min-height:42px;align-items:center;justify-content:center;gap:8px;padding:9px 13px;border:1px solid #596e49;border-radius:7px;background:#596e49;color:#fff;font-size:11px;font-weight:700;white-space:nowrap}
+    .download-product .download-platform-icon{width:18px;height:18px;object-fit:contain;flex:none}
+    .download-product .download-link:hover{background:#46583a}
+    .download-product .download-soon{min-height:42px;padding:9px 13px;border:1px solid #d7dfd1;border-radius:7px;background:#f0f3ec;color:#68715f;font-size:11px;font-weight:700;white-space:nowrap;cursor:not-allowed}
+    @media(max-width:700px){.giving-grid{grid-template-columns:1fr;gap:18px;padding:58px 0}.download-box{grid-column:auto;padding:22px}.download-box-head{display:block}.download-box-head p{margin-top:10px}.download-products{grid-template-columns:1fr}.download-product{grid-template-columns:48px 1fr;gap:13px;padding:16px}.download-product-icon{width:46px;height:46px}.download-product .download-link,.download-product .download-soon{grid-column:1/-1;width:100%}.giving-box{padding:22px}}
+    .donate-link{background:#71815f}
+    .donate-link:hover{background:#596b49}
+    .donate-link.mwk{background:#8e8057}
+    .donate-link.mwk:hover{background:#766a46}
+    .faq-list summary::after{color:#c7d2bb}
+    .footer{background:#0b1009}
+    .footer{padding:24px 0 30px}
+    .footer-bottom{padding-top:22px}
+    .footer-community-link{display:inline-flex;min-height:44px;align-items:center;gap:8px;color:#c7d2bb;font-size:12px;font-weight:600}
+    .footer-community-link img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+    .footer-community-link:hover{color:#fff}
+    .why-livcast{background:#182016;color:#f6f4ec}
+    .why-livcast .eyebrow{color:#d3dec7}
+    .why-livcast-header{max-width:850px;margin-bottom:38px}
+    .why-livcast-header h2{max-width:820px;margin:0;font-size:clamp(38px,6vw,66px);line-height:1.04}
+    .why-livcast-intro{max-width:790px;margin:24px 0 0;padding-left:17px;border-left:3px solid #e5bf79;color:#d2d0c7;font-size:16px;line-height:1.85}
+    .why-benefits{display:grid;grid-template-columns:1fr;gap:13px;margin:0 0 76px}
+    .why-benefit{display:grid;grid-template-columns:44px minmax(0,1fr);gap:15px;min-width:0;padding:22px;border:1px solid #ffffff24;border-radius:8px;background:#ffffff06}
+    .why-benefit-icon{display:grid;width:42px;height:42px;place-items:center;border:1px solid #ffffff2b;border-radius:7px;color:#e5bf79}
+    .why-benefit-icon svg{width:23px;height:23px}
+    .why-benefit h3{margin:0 0 7px;font-size:19px;line-height:1.3}
+    .why-benefit p{margin:0;color:#d2d0c7;font-size:13px;line-height:1.75}
+    .why-comparison-heading{margin:0 0 8px;font-size:clamp(30px,4vw,42px);line-height:1.1}
+    .why-comparison-subheading{margin:0 0 22px;color:#d2d0c7;font-size:15px}
+    .why-comparison-grid{display:grid;grid-template-columns:1fr;gap:13px}
+    .why-comparison-card{min-width:0;padding:21px;border:1px solid #ffffff24;border-radius:8px;background:#ffffff06}
+    .why-comparison-card h3{margin:0;font-size:20px;line-height:1.35}
+    .why-comparison-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;gap:14px;padding:0;border:0;background:transparent;color:inherit;text-align:left;cursor:pointer}
+    .why-comparison-toggle:focus-visible{outline:2px solid #e5bf79;outline-offset:5px}
+    .why-comparison-toggle svg{width:20px;height:20px;flex:none;color:#e5bf79;transition:transform .2s}
+    .why-comparison-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+    .why-comparison-body{padding-top:17px}
+    .why-comparison-body[hidden]{display:none}
+    .why-comparison-details{display:grid;gap:14px;margin:0}
+    .why-comparison-details dt{color:#e5bf79;font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+    .why-comparison-details dd{margin:4px 0 0;color:#d2d0c7;font-size:12px;line-height:1.75}
+    .why-comparison-details a,.why-compare-note a{color:#f0d398;text-decoration:underline;text-underline-offset:3px}
+    .why-compare-note{margin:16px 0 0;color:#aeb8a5;font-size:10px;line-height:1.7}
+    .why-livcast-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:27px}
+    .why-origin-note{margin:42px 0 0;color:#aeb8a5;font-size:11px;line-height:1.6}
+    @media(min-width:701px){.why-benefits,.why-comparison-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.why-livcast-header{margin-bottom:30px}.why-livcast-header h2{font-size:42px}.why-livcast-intro{font-size:15px}.why-benefits{gap:10px;margin-bottom:58px}.why-benefit,.why-comparison-card{padding:18px}.why-benefit{grid-template-columns:38px minmax(0,1fr);gap:12px}.why-benefit-icon{width:38px;height:38px}.why-comparison-subheading{font-size:14px}.pricing-grid{grid-template-columns:1fr}.pricing-card h3{min-height:0}.pricing-platform{min-height:0}.why-livcast-actions{align-items:stretch;flex-direction:column}.why-livcast-actions .button{width:100%}.why-origin-note{margin-top:32px}}
+    /* Product family, destinations and feature comparison */
+    .nav{position:absolute}
+    .hero h1{max-width:900px}
+    .hero-speed{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:.22em}
+    .hero-old-word{position:relative;color:#aeb8a5;font-size:.68em;font-weight:500}
+    .hero-old-word::after{position:absolute;content:"";left:-.08em;right:-.08em;top:52%;height:3px;background:#e5bf79;transform:rotate(-8deg);border-radius:4px}
+    .hero-platforms{display:flex;flex-wrap:wrap;align-items:center;gap:13px;margin-top:22px}
+    .hero-download-prompt{display:flex;flex-direction:column;align-items:center;gap:12px;margin:90px 0 0;text-align:center;color:#e3e8dc;font-size:13px;font-weight:600}
+    .hero-download-prompt a{color:#60a5fa;text-decoration:underline;text-underline-offset:3px}
+    .hero-download-prompt a:hover{color:#93c5fd}
+    .stream-hours{color:#e3e8dc;font-size:20px;font-weight:700;line-height:1.3}
+    .hero-platform{display:grid;justify-items:center;gap:2px;min-width:39px;color:#f6f4ec}
+    .hero-platform i{font-size:25px;line-height:1.1}
+    .hero-platform small{font-size:9px;color:#e3e8dc}
+    .hero-platform.facebook i{color:#1877f2}.hero-platform.instagram i{color:#e1306c}.hero-platform.tiktok i{color:#f6f4ec}.hero-platform.twitch i{color:#9146ff}.hero-platform.youtube i{color:#ff3030}.hero-platform.x i{color:#fff}.hero-platform.kick i{color:#53fc18}
+    .hero-platform.kick strong{font:700 23px/1 "Space Grotesk",sans-serif;color:#53fc18}
+    .hero-platform.rtmp{display:flex;min-width:0;align-items:center;justify-content:center;padding:4px 8px;border:1px solid #ffffff75;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:.04em}
+    .app-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+    .app{min-width:0}
+    .download-meta{display:block;margin-top:7px;color:#68715f;font-size:10px;line-height:1.6;overflow-wrap:anywhere}
+    .footer-legals{display:flex;flex-wrap:wrap;gap:14px}
+    .footer-products{display:flex;flex-wrap:wrap;gap:12px;font-size:12px}
+    .footer-products a:hover{color:#fff}
+    .footer-legals a:hover{color:#fff}
+    .footer-company{display:block;width:100%;margin-top:12px;color:#9298a1}
+    .footer-bottom{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr));align-items:start;gap:24px;padding-top:24px}
+    .footer-brand-group,.footer-products,.footer-resources,.footer-pages{display:flex;min-width:0;flex-direction:column;align-items:flex-start;gap:11px}
+    .footer-brand-group .brand{width:125px;margin:0}
+    .footer-brand-group .footer-company{width:auto;margin:0;overflow-wrap:anywhere}
+    .footer-products,.footer-legals{flex-wrap:nowrap}
+    .footer-legals{flex-direction:column;align-items:flex-start;gap:9px}
+    .footer-group-title{margin-bottom:3px;color:#e3e8dc;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+    .footer-resources a,.footer-pages a,.footer-products a{color:#9298a1}
+    .footer-resources a:hover,.footer-pages a:hover,.footer-products a:hover{color:#fff}
+    .footer-community-link{width:auto}
+    .footer-resources .footer-community-link img{width:28px;height:28px}
+    .footer-page-nav{display:flex;min-width:0;flex-direction:column;gap:20px}
+    @media(max-width:800px){.footer-bottom{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}}
+    @media(max-width:480px){.footer-bottom{grid-template-columns:1fr;gap:22px}.footer-page-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+    .plan-note{margin:17px 0 0;color:#66736f;font-size:11px;line-height:1.65}
+    .mini-pro-section{padding:90px 0;background:#e8eee3;color:#182016}
+    .mini-pro-heading{max-width:850px;margin:0 auto 34px;text-align:center}
+    .mini-pro-heading h2{margin:0;font:600 clamp(38px,6vw,68px)/1.02 "Space Grotesk",sans-serif;letter-spacing:-.05em}
+    .mini-pro-heading>p:last-child{max-width:730px;margin:18px auto 0;color:#515a4d;font-size:17px}
+    .mini-pro-eyebrow{margin:0 0 10px;color:#657653;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+    .mini-pro-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:18px;margin:0 auto 58px;padding:24px;border:1px solid #d5ddcf;border-radius:14px;background:#f8faf6;text-align:center}
+    .mini-pro-flow>div{display:grid;justify-items:center;gap:5px}
+    .mini-pro-flow>div>i{color:#596e49;font-size:24px}
+    .mini-pro-flow strong{font:700 15px "Space Grotesk",sans-serif}
+    .mini-pro-flow span{color:#626c5c;font-size:12px}
+    .mini-pro-flow .flow-arrow{color:#9aaa8d}
+    .mini-pro-feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .mini-pro-feature-panel{min-width:0;padding:26px;border:1px solid #d5ddcf;border-radius:14px;background:#f8faf6;box-shadow:0 14px 40px #26311e0c}
+    .mini-pro-feature-panel h3{margin:0;font-size:30px}
+    .mini-pro-feature-panel header>p:last-child{margin:8px 0 0;color:#626c5c;font-size:13px}
+    .desktop-showcase{margin-top:62px;padding:30px;border:1px solid #d5ddcf;border-radius:14px;background:#f8faf6}
+    .desktop-showcase-head{max-width:820px;margin:0 auto 30px;text-align:center}
+    .desktop-showcase-head h3{margin:0;font:600 clamp(30px,4.5vw,46px)/1.08 "Space Grotesk",sans-serif;letter-spacing:-.04em}
+    .desktop-showcase-head>p:last-child{max-width:700px;margin:14px auto 0;color:#626c5c;font-size:14px;line-height:1.75}
+    .desktop-showcase-layout{display:grid;grid-template-columns:1.1fr .9fr;align-items:start;gap:22px}
+    .desktop-showcase-screen{min-width:0;margin:0}
+    .desktop-showcase-image{display:block;width:100%;padding:0;overflow:hidden;border:1px solid #d5ddcf;border-radius:10px;background:#10130d;cursor:zoom-in}
+    .desktop-showcase-image img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+    .desktop-showcase-screen figcaption{margin-top:8px;color:#626c5c;font-size:11px;line-height:1.55}
+    .desktop-showcase-highlights{display:grid;gap:12px}
+    .desktop-showcase-highlight{padding:15px 17px;border:1px solid #d5ddcf;border-radius:10px;background:#fff}
+    .desktop-showcase-highlight h4{margin:0 0 5px;color:#182016;font:700 16px "Space Grotesk",sans-serif}
+    .desktop-showcase-highlight p{margin:0;color:#515a4d;font-size:12px;line-height:1.65}
+    .desktop-showcase-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+    .desktop-showcase-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+    .desktop-showcase-cta .button{min-height:44px;border-radius:7px;background:#596e49;color:#fff;font-size:12px}
+    .desktop-showcase-cta .button:hover{background:#46583a}
+    .desktop-showcase-cta .button.outline{border-color:#596e49;background:transparent;color:#34412e}
+    .desktop-showcase-cta .button.outline:hover{background:#e8eee3}
+    .mini-pro-feature-list{display:grid;gap:10px;margin:22px 0;padding-left:20px;color:#515a4d;font-size:13px;line-height:1.7}
+    .mini-pro-feature-list strong{color:#182016}
+    .mini-pro-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+    .mini-pro-gallery figure{min-width:0;margin:0}
+    .phone-frame{max-width:150px;margin:0 auto;padding:5px;overflow:hidden;border:2px solid #26352a;border-radius:16px;background:#182016;box-shadow:0 6px 16px #17201d20}
+    .phone-frame img{width:100%;aspect-ratio:9/16;border-radius:11px;object-fit:cover}
+    .mini-camera-gallery .phone-frame img{aspect-ratio:9/20;object-fit:contain;background:#111}
+    .mini-director-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .mini-director-gallery .phone-frame{max-width:none;padding:4px;border-radius:10px}
+    .mini-director-gallery .phone-frame img{aspect-ratio:20/9;border-radius:6px;object-fit:cover;background:#111}
+    .mini-pro-gallery figcaption{margin-top:7px;color:#626c5c;font-size:10px;line-height:1.45;text-align:center;overflow-wrap:anywhere}
+    .gallery-image-button{display:block;width:100%;font:inherit;color:inherit;text-align:inherit;cursor:zoom-in}
+    .gallery-image-button:focus-visible{outline:3px solid #596e49;outline-offset:4px}
+    .image-viewer{width:fit-content;max-width:96vw;max-height:96vh;padding:56px 16px 16px;border:1px solid #ffffff3d;border-radius:10px;background:#0b0d0df2;color:#fff;box-shadow:0 20px 70px #000b;overflow:auto}
+    .image-viewer::backdrop{background:#000c}
+    .image-viewer img{display:block;width:auto;height:auto;max-width:calc(96vw - 32px);max-height:calc(94vh - 125px);margin:0 auto;object-fit:contain;border-radius:4px}
+    .image-viewer-caption{margin:10px 0 0;color:#e3e5dc;font-size:13px;text-align:center}
+    .image-viewer-close{position:absolute;top:10px;right:10px;display:grid;width:40px;height:40px;place-items:center;border:1px solid #ffffff55;border-radius:50%;background:#141713;color:#fff;font-size:18px;cursor:pointer}
+    .image-viewer-close:hover,.image-viewer-close:focus-visible{background:#303a2b}
+    @media(max-width:600px){.image-viewer{width:100vw;max-width:100vw;max-height:100dvh;padding:62px 12px 16px;border-radius:0}.image-viewer img{max-width:calc(100vw - 24px);max-height:calc(100dvh - 125px)}}
+    @media(prefers-reduced-motion:reduce){.gallery-image-button{transition:none}}
+    .mini-pro-plans{margin-top:62px;padding:28px;border:1px solid #d5ddcf;border-radius:14px;background:#f8faf6}
+    .mini-pro-plans-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}
+    .mini-pro-plans-head h3{margin:0;font-size:clamp(27px,4vw,40px)}
+    .mini-plan-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:14px}
+    .mini-plan-card{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px;border:1px solid #d5ddcf;border-radius:12px;background:#fff}
+    .mini-plan-card h4{margin:0;color:#147d73;font:700 clamp(20px,3vw,30px) "Space Grotesk",sans-serif;overflow-wrap:anywhere}
+    .mini-plan-card>p:not(.mini-pro-eyebrow):not(.mini-checkout-status){margin:0 0 8px;color:#52615e;font-size:12px;line-height:1.7}
+    .mini-release-meta{display:inline-flex;align-self:flex-start;padding:5px 9px;border-radius:14px;background:#edf2e9;color:#596e49;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+    .mini-release-notes{margin:0;padding:10px 12px;border:1px solid #dce3d7;border-radius:8px;background:#f8faf6;color:#52615e;font-size:11px;line-height:1.65}
+    .mini-release-notes summary{color:#354137;font-size:11px;font-weight:700;cursor:pointer}
+    .mini-release-notes ul{margin:8px 0 0;padding-left:18px}
+    .mini-plan-card .button{width:100%;min-height:44px;margin-top:auto;border-radius:7px;background:#596e49;color:#fff;font-size:12px}
+    .mini-plan-card .button:hover{background:#46583a}
+    .mini-plan-card.best-value{border:2px solid #596e49;background:#f0f5ec}
+    .best-value-label{align-self:flex-end;padding:5px 9px;border-radius:14px;background:#596e49;color:#fff;font-size:10px;font-weight:700;text-transform:uppercase}
+    .mini-buyer-email{display:grid;gap:5px;margin:4px 0 8px}
+    .mini-buyer-email label{color:#52615e;font-size:10px;font-weight:700}
+    .mini-buyer-email input{min-height:42px;padding:8px 10px;border:1px solid #cbd8d3;border-radius:7px;background:#fff;color:#17201d;font-size:12px}
+    .mini-plan-terms,.mini-price-note{margin:16px 0 0;color:#626c5c;font-size:11px;line-height:1.7;overflow-wrap:anywhere}
+    .mini-checkout-status{min-height:16px;margin:0;color:#147d73;font-size:10px}
+    .mini-pro-faq{max-width:820px;margin:52px auto 0}
+    .mini-pro-faq h3{font-size:30px}
+    .mini-pro-faq details{padding:13px 0;border-top:1px solid #cdd7c7}
+    .mini-pro-faq details:last-child{border-bottom:1px solid #cdd7c7}
+    .mini-pro-faq summary{font-weight:700;cursor:pointer}
+    .mini-pro-faq details p{margin:8px 0 0;color:#515a4d;font-size:13px;line-height:1.7}
+    .mini-pro-downloads{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:28px}
+    .mini-pro-downloads p{margin:0;font-weight:700}
+    .mini-pro-downloads .button{background:#596e49;color:white}
+    .mini-pro-section [hidden]{display:none!important}
+    @media(max-width:850px){.mini-pro-feature-grid{grid-template-columns:1fr}.desktop-showcase-layout{grid-template-columns:1fr}.mini-plan-cards{grid-template-columns:1fr}.mini-pro-plans-head{display:block}}
+    @media(max-width:600px){.mini-pro-section{padding:64px 0}.mini-pro-flow{grid-template-columns:1fr;gap:10px;margin-bottom:38px}.mini-pro-flow .flow-arrow{transform:rotate(90deg)}.mini-pro-feature-panel,.mini-pro-plans,.desktop-showcase{padding:18px}.mini-pro-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.desktop-showcase-gallery{grid-template-columns:1fr;gap:14px}.desktop-showcase-cta{align-items:stretch;flex-direction:column}.desktop-showcase-cta .button{width:100%}.phone-frame{max-width:138px}.mini-pro-downloads{align-items:stretch;flex-direction:column;text-align:center}}
+    @media(max-width:850px){.app-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.app-pair{grid-template-columns:1fr}.hero-platforms{gap:9px;margin-top:17px}.hero-download-prompt{margin-top:48px;font-size:12px}.hero-platform{min-width:34px}.hero-platform i{font-size:22px}.hero-platform small{font-size:8px}.hero-platform.rtmp{font-size:9px}.hero-speed{gap:.16em}}
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to content</a>
-
-  <header class="site-header" aria-label="Main navigation">
-    <div class="nav-wrap">
-      <a class="brand" href="#top" aria-label="Afrisoft home">AFRISOFT</a>
-      <nav class="desktop-nav" aria-label="Primary">
-        <div class="nav-dropdown">
-          <button class="dropdown-toggle" type="button" aria-expanded="false">Products <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
-          <div class="dropdown-menu">
-            <a href="https://kuphanda.afrisoft.store/"><i class="fa-solid fa-brain"></i>Kuphanda AI</a>
-            <a href="https://livcast.afrisoft.store/"><i class="fa-solid fa-circle-play"></i>LivCast Go</a>
-            <a href="games/index.html"><i class="fa-solid fa-gamepad"></i>Sky Assault</a>
-          </div>
-        </div>
-        <div class="nav-dropdown">
-          <button class="dropdown-toggle" type="button" aria-expanded="false">Company <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
-          <div class="dropdown-menu">
-            <a href="about.html"><i class="fa-solid fa-building"></i>About Afrisoft</a>
-            <a href="about.html#team"><i class="fa-solid fa-people-group"></i>Leadership team</a>
-            <a href="#contact"><i class="fa-solid fa-handshake"></i>Partner with us</a>
-            <a href="https://www.youtube.com/channel/UCRL4EVR-IULfQy4XwHM9nAQ" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i>Watch our work</a>
-          </div>
-        </div>
-      </nav>
-      <a class="header-cta" href="#contact">Contact us</a>
-      <button class="menu-toggle" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
-    </div>
-  </header>
-
-  <nav class="mobile-panel" id="mobile-menu" aria-label="Mobile navigation">
-    <a href="https://kuphanda.afrisoft.store/">Kuphanda AI <i class="fa-solid fa-arrow-right"></i></a>
-    <a href="https://livcast.afrisoft.store/">LivCast Go <i class="fa-solid fa-arrow-right"></i></a>
-    <a href="#kuphanda">All products <i class="fa-solid fa-arrow-right"></i></a>
-    <a href="about.html">Company <i class="fa-solid fa-arrow-right"></i></a>
-    <a class="primary-btn" href="#contact">Contact us</a>
-  </nav>
-
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="nav"><div class="shell nav-inner">
+    <a class="brand" href="#top" aria-label="LivCast home"><img src="assets/livcast-logo.png" alt="LivCast"></a>
+    <nav class="nav-links" aria-label="Main navigation"><a href="#studio">Studio</a><a href="#mini-pro">LivCast Mini Pro</a><a href="#desktop-livcast">Desktop</a><a href="#pricing">Pricing</a><a href="#why-livcast">Why LivCast</a><a href="#faq">Questions</a></nav>
+    <a class="button support nav-cta" href="/contact"><i class="fa-solid fa-heart"></i> Support LivCast</a>
+    <a class="button outline nav-cta" href="#mini-pro">LivCast Mini Pro</a>
+    <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+  </div></header>
+  <nav class="mobile-nav" aria-label="Mobile navigation"><a href="#studio">Studio</a><a href="#mini-pro">LivCast Mini Pro</a><a href="#desktop-livcast">Desktop</a><a href="#pricing">Pricing</a><a href="#why-livcast">Why LivCast</a><a href="#faq">Questions</a><a class="give-link" href="/contact">Support LivCast</a></nav>
   <main id="main">
-    <section class="hero" id="top">
-      <div class="shell hero-grid">
-        <div class="hero-copy reveal">
-          <h1 class="display">Technology,<br>made for<br>every <span class="accent">frontier.</span></h1>
-          <p>Afrisoft builds intelligent products that empower learning, creative expression and ambitious stories. Different products, one mission: unlock potential across Africa and beyond.</p>
-          <div class="hero-actions">
-            <a class="primary-btn" href="#kuphanda">Explore our products <i class="fa-solid fa-arrow-right"></i></a>
-          </div>
-        </div>
-        <div class="hero-visual reveal">
-          <img src="assets/afrisoft-hero-team-crop.png" alt="Three young African technology users collaborating with a laptop and tablet">
-        </div>
-      </div>
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <video class="hero-video" autoplay muted loop playsinline poster="assets/tab-church-director.jpg"><source src="assets/livcast-live-band.mp4" type="video/mp4"></video><div class="hero-shade"></div>
+      <div class="shell hero-content"><h1 id="hero-title"><span class="hero-speed">Go live in seconds</span><br>to any platform.</h1><p class="hero-copy">Church Live Streaming · Built-in Offline KJV Bible · USB &amp; Wi-Fi Phone Cameras · Up to 6 RTMP Destinations</p><div class="hero-actions"><a class="button" href="#studio"><img class="windows-icon" src="assets/windows.png" alt=""> Explore LivCast Studio <i class="fa-solid fa-arrow-down"></i></a><a class="button outline" href="#mini-pro">Explore LivCast Mini Pro</a></div><div class="hero-platforms" aria-label="Streaming destination options"><span class="hero-platform facebook" title="Facebook"><i class="fa-brands fa-facebook"></i><small>Facebook</small></span><span class="hero-platform instagram" title="Instagram"><i class="fa-brands fa-instagram"></i><small>Instagram</small></span><span class="hero-platform kick" title="Kick"><strong>K</strong><small>Kick</small></span><span class="hero-platform tiktok" title="TikTok"><i class="fa-brands fa-tiktok"></i><small>TikTok</small></span><span class="hero-platform twitch" title="Twitch"><i class="fa-brands fa-twitch"></i><small>Twitch</small></span><span class="hero-platform x" title="X"><i class="fa-brands fa-x-twitter"></i><small>X</small></span><span class="hero-platform youtube" title="YouTube"><i class="fa-brands fa-youtube"></i><small>YouTube</small></span><span class="hero-platform rtmp" title="Custom RTMP">Custom RTMP</span></div><div class="hero-download-prompt"><a href='https://livecast-mini-pro.en.uptodown.com/android' title='Download LivCast Mini Pro' >
+                <img src='https://stc.utdstc.com/img/mediakit/certified-free.png' alt='Download LivCast Mini Pro'>
+                </a><div class="stream-hours">239 stream hours</div></div></div>
     </section>
-
-    <section class="products" aria-label="Featured Afrisoft products">
+    <section class="mini-pro-section" id="mini-pro" aria-labelledby="mini-pro-title">
       <div class="shell">
-        <article class="product-card kuphanda-card reveal" id="kuphanda">
-          <div class="product-head">
-            <div class="product-mark"><i class="fa-solid fa-circle-nodes" aria-hidden="true"></i>Kuphanda AI</div>
-            <div class="product-tabs" aria-label="Kuphanda information" role="tablist">
-              <button class="product-tab active" role="tab" aria-selected="true" type="button" data-title="Offline intelligence. Ready wherever learning happens." data-message="Chat, study, listen and work with your documents using powerful AI that runs completely offline." data-image="assets/kuphanda-overview.webp" data-alt="Kuphanda AI overview with chat and Kuphanda Listen">Overview</button>
-              <button class="product-tab" role="tab" aria-selected="false" type="button" data-title="Math, shown step by step." data-message="Solve calculus, trigonometry, physics and more with clear working methods on one side and useful notes on the other." data-image="assets/kuphanda-math.webp" data-alt="Kuphanda Math Expert showing notes and a step-by-step solution" data-fit="contain">Math Expert</button>
-              <button class="product-tab" role="tab" aria-selected="false" type="button" data-title="Study in the way that works for you." data-message="Open PDFs, Word, Excel, PowerPoint and EPUB files, then ask for summaries, explanations, highlights or a practice exam." data-image="assets/kuphanda-students.webp" data-alt="Student learning with headphones, notes and a laptop">For Learners</button>
-              <button class="product-tab" role="tab" aria-selected="false" type="button" data-title="Dependable AI access for every classroom." data-message="Give schools and institutions private, practical learning support without depending on continuous internet access." data-image="assets/kuphanda-learning.png" data-alt="Students using Kuphanda together on a tablet">Institutions</button>
-            </div>
-          </div>
-          <div class="product-grid">
-            <div class="product-copy">
-              <h2 class="display">Kuphanda AI</h2>
-              <h3 class="display story-title">Offline intelligence. Ready wherever learning happens.</h3>
-              <p class="tab-feedback" aria-live="polite">Chat, study, listen and work with your documents using powerful AI that runs completely offline.</p>
-              <a class="primary-btn" href="https://kuphanda.afrisoft.store/">Explore Kuphanda <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-            <div class="product-image">
-              <img class="story-image" src="assets/kuphanda-overview.webp" alt="Kuphanda AI overview with chat and Kuphanda Listen">
-            </div>
-          </div>
-        </article>
-
-        <article class="product-card livcast-card reveal" id="livcast">
-          <div class="product-head">
-            <div class="product-mark"><i class="fa-solid fa-circle-play" aria-hidden="true"></i>LivCast</div>
-            <div class="product-tabs" aria-label="LivCast information" role="tablist">
-              <button class="product-tab active" role="tab" aria-selected="true" type="button" data-title="Bring worship and scripture into one live story." data-message="Direct services with multiple cameras, ready-made ministry graphics and the built-in KJV Bible for live verse overlays." data-image="assets/livcast-church.webp" data-alt="A church congregation joining a LivCast worship broadcast">Churches</button>
-              <button class="product-tab" role="tab" aria-selected="false" type="button" data-title="Every important angle. One unforgettable ceremony." data-message="Connect a mobile camera crew and capture entrances, reactions and the moments families will want to remember." data-image="assets/livcast-wedding.webp" data-alt="A wedding ceremony prepared for multi-camera LivCast coverage">Weddings</button>
-              <button class="product-tab" role="tab" aria-selected="false" type="button" data-title="A production room without the expensive walls." data-message="LivCast Studio connects up to 20 Camera Man devices alongside DSLR and cinema cameras for demanding productions." data-image="assets/livcast-studio.webp" data-alt="Professional LivCast Studio setup with cameras and a production desk">Studio Crews</button>
-              <button class="product-tab" role="tab" aria-selected="false" type="button" data-title="A complete studio for the creator on the move." data-message="Switch scenes, guide operators, control zoom and torch, and stream to Facebook, YouTube and more." data-image="assets/livcast-creator.webp" data-alt="Creator presenting a LivCast multi-camera production setup">Creators</button>
-            </div>
-          </div>
-          <div class="product-grid">
-            <div class="product-copy">
-              <h2 class="display">LivCast</h2>
-              <h3 class="display story-title">Bring worship and scripture into one live story.</h3>
-              <p class="tab-feedback" aria-live="polite">Direct services with multiple cameras, ready-made ministry graphics and the built-in KJV Bible for live verse overlays.</p>
-              <a class="primary-btn" href="https://livcast.afrisoft.store/">Explore LivCast Go <i class="fa-solid fa-arrow-right"></i></a>
-            </div>
-            <div class="product-image">
-              <img class="story-image" src="assets/livcast-church.webp" alt="A church congregation joining a LivCast worship broadcast">
-            </div>
-          </div>
-          <div class="feature-row" aria-label="LivCast features">
-            <div class="feature"><i class="fa-solid fa-camera"></i><h4>Every camera connected</h4><p>Use 4 operators on Go, 8 on Tab or up to 20 on Studio.</p></div>
-            <div class="feature"><i class="fa-solid fa-message"></i><h4>Direct the crew</h4><p>Message one operator or everyone, with remote zoom and torch control.</p></div>
-            <div class="feature"><i class="fa-solid fa-book-bible"></i><h4>Scripture & graphics</h4><p>Show KJV verses, countdowns and ministry templates live.</p></div>
-            <div class="feature"><i class="fa-solid fa-tower-broadcast"></i><h4>Go live anywhere</h4><p>Reach Facebook, YouTube and other streaming destinations.</p></div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="about" id="about">
-      <div class="shell about-grid">
-        <div class="about-copy reveal">
-          <p class="eyebrow">Why Afrisoft</p>
-          <h2 class="display">African perspective.<br><span class="accent">Global ambition.</span></h2>
-          <p>We build technology around real constraints, real communities and real creative ambition. Our products start in Malawi and are engineered to travel much further.</p>
-          <a class="secondary-btn" href="about.html">Meet the Afrisoft team <i class="fa-solid fa-arrow-right"></i></a>
+        <header class="mini-pro-heading">
+          <p class="mini-pro-eyebrow">LivCast Mini Pro · Android</p>
+          <h2 id="mini-pro-title">Turn Android phones into a multi-camera live production crew.</h2>
+          <p>LivCast Mini Pro is the free Android starter tier. Use LivCast Camera for phone video and LivCast Director to direct up to four channels over Wi-Fi, USB or Tailscale.</p>
+        </header>
+        <div class="mini-pro-flow" aria-label="LivCast production flow">
+          <div><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i><strong>LivCast Camera</strong><span>Android camera app</span></div>
+          <i class="fa-solid fa-arrow-right flow-arrow" aria-hidden="true"></i>
+          <div><i class="fa-solid fa-tablet-screen-button" aria-hidden="true"></i><strong>LivCast Director</strong><span>Android 4-channel director app</span></div>
+          <i class="fa-solid fa-arrow-right flow-arrow" aria-hidden="true"></i>
+          <div><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i><strong>Live stream</strong><span>Your audience</span></div>
         </div>
-        <div class="values">
-          <div class="value reveal"><i class="fa-solid fa-earth-africa"></i><h3>Built close to the problem</h3><p>Local insight shapes products that stay practical and relevant.</p></div>
-          <div class="value reveal"><i class="fa-solid fa-gauge-high"></i><h3>Performance first</h3><p>Fast, dependable experiences designed for everyday devices.</p></div>
-          <div class="value reveal"><i class="fa-solid fa-people-group"></i><h3>Human by design</h3><p>Clear technology that helps people learn, create and connect.</p></div>
-          <div class="value reveal"><i class="fa-solid fa-arrow-trend-up"></i><h3>Ready to grow</h3><p>Products built for ambitious users, teams and institutions.</p></div>
+
+        <div class="mini-pro-feature-grid">
+          <article class="mini-pro-feature-panel">
+            <header><p class="mini-pro-eyebrow">Capture · Android phone</p><h3>LivCast Camera</h3><p>Shape the camera image and choose how video is captured and sent.</p></header>
+            <ul class="mini-pro-feature-list">
+              <li><strong>Resolution and frame rate:</strong> sensor resolution from 320p up to 4K, with custom frame rates from 9 to 30 fps.</li>
+              <li><strong>Manual camera controls:</strong> manual ISO and exposure, exposure compensation and exposure lock; white-balance presets and lock; video stabilization.</li>
+              <li><strong>Live look:</strong> saturation, contrast, hue, sharpening, background blur, zoom, and horizontal or vertical stretch.</li>
+              <li><strong>Image processing:</strong> noise reduction, sharpening and chromatic correction.</li>
+              <li><strong>Camera tools:</strong> lens selection, torch, autofocus, mirror and follow-phone orientation.</li>
+              <li><strong>Video encoding:</strong> H.264, HEVC hardware encoders, uncompressed YUV420 or RGBA.</li>
+              <li><strong>RAW photos:</strong> DNG capture up to 4000x3000.</li>
+              <li><strong>Team connection:</strong> microphone on/off and built-in chat with the Director. QR connect to LivCast Desktop by Wi-Fi, mobile data or USB, or connect to a Director by Wi-Fi or the Internet via Tailscale.</li>
+            </ul>
+            <div class="mini-pro-gallery mini-camera-gallery" aria-label="LivCast Camera screenshots">
+              <figure><button class="phone-frame gallery-image-button" type="button" data-full="/assets/mini-pro/mini-camera-resolution.jpg"><img src="/assets/mini-pro/mini-camera-resolution-thumb.webp" alt="LivCast Camera video sensor resolution options, including 4K" loading="lazy" decoding="async"></button><figcaption>Resolution</figcaption></figure>
+              <figure><button class="phone-frame gallery-image-button" type="button" data-full="/assets/mini-pro/mini-camera-exposure.jpg"><img src="/assets/mini-pro/mini-camera-exposure-thumb.webp" alt="LivCast Camera exposure, white balance and stabilization controls" loading="lazy" decoding="async"></button><figcaption>Exposure</figcaption></figure>
+              <figure><button class="phone-frame gallery-image-button" type="button" data-full="/assets/mini-pro/mini-camera-color-geometry.jpg"><img src="/assets/mini-pro/mini-camera-color-geometry-thumb.webp" alt="LivCast Camera geometry, color, detail and background controls" loading="lazy" decoding="async"></button><figcaption>Color and geometry</figcaption></figure>
+              <figure><button class="phone-frame gallery-image-button" type="button" data-full="/assets/mini-pro/mini-camera-quick.jpg"><img src="/assets/mini-pro/mini-camera-quick-thumb.webp" alt="LivCast Camera quick controls for autofocus, mirror, orientation and image adjustments" loading="lazy" decoding="async"></button><figcaption>Quick controls</figcaption></figure>
+              <figure><button class="phone-frame gallery-image-button" type="button" data-full="/assets/mini-pro/mini-camera-encoding-raw.jpg"><img src="/assets/mini-pro/mini-camera-encoding-raw-thumb.webp" alt="LivCast Camera video encoding formats and RAW photo options" loading="lazy" decoding="async"></button><figcaption>Encoding and RAW</figcaption></figure>
+              <figure><button class="phone-frame gallery-image-button" type="button" data-full="/assets/mini-pro/mini-camera-lens-zoom.jpg"><img src="/assets/mini-pro/mini-camera-lens-zoom-thumb.webp" alt="LivCast Camera lens selection, zoom and focus controls" loading="lazy" decoding="async"></button><figcaption>Lens and zoom</figcaption></figure>
+              <figure><button class="phone-frame gallery-image-button" type="button" data-full="/assets/mini-pro/mini-camera-connect.jpg"><img src="/assets/mini-pro/mini-camera-connect-thumb.webp" alt="LivCast Camera connection options for LivCast Desktop and LivCast Mobile Director" loading="lazy" decoding="async"></button><figcaption>Connect</figcaption></figure>
+            </div>
+          </article>
+          <article class="mini-pro-feature-panel">
+            <header><p class="mini-pro-eyebrow">Control · Android phone</p><h3>LivCast Director</h3><p>Direct the production from a phone, preview the program and go live.</p></header>
+            <ul class="mini-pro-feature-list">
+              <li>Monitor the preview and use the prominent <strong>Go Live</strong> button.</li>
+              <li>Switch between <strong>up to four camera channels</strong>.</li>
+              <li>Camera, Graphics, Overlays, Scripture, Announcements and Lyrics tabs.</li>
+              <li><strong>Ready-made overlays:</strong> Service Begins In countdown, scrolling bottom line, speaker detail, Now Ministering and Thank you outro card. Hold to edit, tap to show or hide, with a LIVE indicator.</li>
+              <li><strong>Scripture:</strong> choose a book, chapter and verse and show it over a background (KJV).</li>
+              <li><strong>Announcements:</strong> add a title and text, then show as a slide. Add your own backgrounds and assets.</li>
+              <li>Previous/next controls and one-tap clear overlays.</li>
+              <li>Works with remote cameras over the Internet through Tailscale.</li>
+            </ul>
+            <div class="mini-pro-gallery mini-director-gallery" aria-label="LivCast Director screenshots">
+              <figure><button class="phone-frame gallery-image-button" type="button" data-full="/assets/mini-pro/mini-director-channels.jpg"><img src="/assets/mini-pro/mini-director-channels-thumb.webp" alt="LivCast Director monitor with four available camera channels" loading="lazy" decoding="async"></button><figcaption>Camera channels</figcaption></figure>
+              <figure><button class="phone-frame gallery-image-button" type="button" data-full="/assets/mini-pro/mini-director-overlays.jpg"><img src="/assets/mini-pro/mini-director-overlays-thumb.webp" alt="LivCast Director overlay gallery with a service countdown and ready-made overlays" loading="lazy" decoding="async"></button><figcaption>Service overlays</figcaption></figure>
+              <figure><button class="phone-frame gallery-image-button" type="button" data-full="/assets/mini-pro/mini-director-scripture.jpg"><img src="/assets/mini-pro/mini-director-scripture-thumb.webp" alt="LivCast Director Scripture controls showing Psalm 3:4 on the program monitor" loading="lazy" decoding="async"></button><figcaption>Scripture</figcaption></figure>
+            </div>
+          </article>
         </div>
+
+        <section class="desktop-showcase" id="desktop-livcast" aria-labelledby="desktop-livcast-title">
+          <header class="desktop-showcase-head">
+            <p class="mini-pro-eyebrow">LivCast Desktop · Studio</p>
+            <h3 id="desktop-livcast-title">A complete control room for your live production.</h3>
+            <p>Bring camera feeds, service content and streaming controls together on one desktop. Direct the program for churches, community events and live shows.</p>
+          </header>
+          <div class="desktop-showcase-layout">
+            <figure class="desktop-showcase-screen">
+              <button class="desktop-showcase-image gallery-image-button" type="button" data-full="/assets/desktop/studio-production-screen.png" aria-label="View LivCast Studio production screen">
+                <img src="/assets/desktop/studio-production-screen.png" alt="LivCast Studio desktop production screen showing the Program preview, overlay library and four camera channels" loading="lazy" decoding="async">
+              </button>
+              <figcaption>Program view, overlay library and four camera channels in one workspace.</figcaption>
+            </figure>
+            <div class="desktop-showcase-highlights">
+              <article class="desktop-showcase-highlight"><h4>Send to up to six destinations</h4><p>LivCast Studio encodes the Program once and publishes to up to six RTMP/RTMPS destinations. Each destination can reconnect independently.</p></article>
+              <article class="desktop-showcase-highlight"><h4>Built-in, searchable KJV Bible</h4><p>Search all 66 books offline and show a verse full-screen or beside the live camera/video.</p></article>
+              <article class="desktop-showcase-highlight"><h4>Service slides and custom overlays</h4><p>Use Scribes for lyrics and announcements, plus editable countdowns, speaker details, ministry cards and outros.</p></article>
+              <article class="desktop-showcase-highlight"><h4>Connect phones, DSLR and cinema cameras</h4><p>Pair up to four phones running LivCast Camera over Wi-Fi, USB or Tailscale, or connect supported DSLR, cinema and HD cameras to Studio over HDMI or USB-C with LivCast Studio. Some HDMI setups require compatible capture equipment.</p></article>
+              <article class="desktop-showcase-highlight"><h4>Record the Program locally</h4><p>Keep a local recording while live or record a production offline.</p></article>
+            </div>
+          </div>
+          <div class="desktop-showcase-gallery" aria-label="LivCast Studio feature screenshots">
+            <figure class="desktop-showcase-screen">
+              <button class="desktop-showcase-image gallery-image-button" type="button" data-full="/assets/desktop/studio-bible-screen.png" aria-label="View LivCast Studio Bible workspace">
+                <img src="/assets/desktop/studio-bible-screen.png" alt="LivCast Studio Bible workspace with an offline KJV passage and live Program output" loading="lazy" decoding="async">
+              </button>
+              <figcaption>Search and prepare KJV Scripture directly in Studio.</figcaption>
+            </figure>
+            <figure class="desktop-showcase-screen">
+              <button class="desktop-showcase-image gallery-image-button" type="button" data-full="/assets/desktop/studio-overlay-editor.png" aria-label="View LivCast Studio overlay editor">
+                <img src="/assets/desktop/studio-overlay-editor.png" alt="LivCast Studio custom overlay editor with a live preview and editable design controls" loading="lazy" decoding="async">
+              </button>
+              <figcaption>Design and preview broadcast graphics before sending them to Program.</figcaption>
+            </figure>
+          </div>
+          <div class="desktop-showcase-cta">
+            <a class="button" href="#livcast-download"><img class="windows-icon" src="assets/windows.png" alt=""> Get LivCast Studio</a>
+            <a class="button outline" href="/contact">Ask about LivCast Desktop</a>
+          </div>
+        </section>
+
+        <div class="mini-pro-faq">
+          <h3>LivCast Mini Pro questions</h3>
+          <details><summary>What phones work?</summary><p>Mini Pro works on Android 8 and later. Camera availability and performance vary by device.</p></details>
+          <details><summary>Do I need Wi-Fi?</summary><p>Yes, for local wireless pairing. To connect a phone directly to LivCast Studio on a desktop without Wi-Fi, use a USB cable with Android Debug Bridge (ADB). For mobile-data connections, use Tailscale on both devices.</p></details>
+          <details><summary>Do I need Tailscale for Internet connections?</summary><p>Internet camera connections use Tailscale, a secure private network. Each device needs a Tailscale account. Tailscale is a separate service and is not part of LivCast.</p></details>
+          <details><summary>How many cameras can I connect?</summary><p>LivCast Director shows up to four camera channels.</p></details>
+          <details><summary>Can I use LivCast Camera with LivCast Studio on desktop?</summary><p>Yes. Connect to LivCast Desktop over Wi-Fi, mobile data or USB.</p></details>
+          <details><summary>What is the refund policy?</summary><p>See our <a href="/refunds">14-day refund policy</a>.</p></details>
+        </div>
+        <div class="mini-pro-downloads"><p>Get the Android app</p><a href='https://livecast-mini-pro.en.uptodown.com/android' title='Download LivCast Mini Pro' >
+                <img src='https://stc.utdstc.com/img/mediakit/download-aao-small-w.png' alt='Download LivCast Mini Pro'>
+                </a></div>
       </div>
     </section>
+    <section class="section program-preview homepage-cases" id="program-preview" aria-labelledby="homepage-cases-title"><div class="shell"><header class="homepage-cases-head"><div><p class="eyebrow" id="homepage-cases-eyebrow">Wedding coverage</p><h2 class="homepage-cases-title" id="homepage-cases-title">Bring guests closer to the vows.</h2></div><p class="homepage-cases-intro" id="homepage-cases-intro">Add another camera position to the production, then let the director choose when that moment reaches the live program.</p></header><div class="homepage-cases-window" id="homepage-cases-window" role="region" aria-roledescription="carousel" aria-label="LivCast use cases"><div class="homepage-cases-track" id="homepage-cases-track"><article class="homepage-case" aria-label="Wedding coverage"><img src="assets/use-case-wedding-production.webp" alt="A wedding couple framed by a camera on a tripod" loading="lazy"><div class="homepage-case-copy"><p class="homepage-case-label">Weddings · Multi-camera production</p><h3>Keep the day in view.</h3><p>Capture the couple, the ceremony and the atmosphere. The director can choose the view that belongs in the live program.</p></div></article><article class="homepage-case" aria-label="Multi-camera interview"><img src="assets/use-case-multicamera-interview.webp" alt="A two-person interview filmed from three camera positions" loading="lazy"><div class="homepage-case-copy"><p class="homepage-case-label">Interviews · Studio</p><h3>Give every voice its angle.</h3><p>Bring several camera positions into one production, then let Studio shape the conversation for the people watching.</p></div></article><article class="homepage-case" aria-label="Volunteer camera operator"><img src="assets/use-case-volunteer-camera-operator.webp" alt="A volunteer camera operator coordinating a shot" loading="lazy"><div class="homepage-case-copy"><p class="homepage-case-label">Community events · Phone cameras</p><h3>Make room for another volunteer.</h3><p>A phone and a willing camera operator can add another view to a small team's production.</p></div></article></div></div><div class="homepage-cases-controls" aria-label="Use-case carousel controls"><button type="button" id="homepage-cases-prev" aria-label="Previous use case"><i class="fa-solid fa-arrow-left"></i></button><button type="button" id="homepage-cases-next" aria-label="Next use case"><i class="fa-solid fa-arrow-right"></i></button><div class="dots" id="homepage-cases-dots" aria-label="Choose a use case"></div><button type="button" class="pause" id="homepage-cases-pause" aria-pressed="false"><i class="fa-solid fa-pause"></i><span>Pause</span></button></div></div></section>
+    <section class="section story-intro" id="story"><div class="shell"><div><p class="eyebrow">A simple idea</p><h2>Make your online audience feel like they’re there.</h2></div><p>Pair Android phones for extra camera angles, or connect supported DSLR, cinema and HD cameras directly to Studio over HDMI or USB-C with LivCast Studio. LIVCAST brings those views to a director, who chooses what the audience sees and sends the finished program live.</p></div></section>
+    <section class="section journey"><div class="shell"><header class="journey-head"><div><p class="eyebrow">From setup to stream</p><h2 class="section-title">Three parts of the same show.</h2></div><p class="section-copy">LivCast Studio brings supported camera sources together on desktop, where the director shapes and streams the finished program.</p></header><div class="journey-list">
+      <article class="journey-step"><span class="step-no">01 — CAPTURE</span><h3>Bring your cameras into Studio.</h3><p>Pair Android phones as camera sources, or connect supported DSLR, cinema and HD cameras over HDMI or USB-C with LivCast Studio.</p></article>
+      <article class="journey-step"><span class="step-no">02 — DIRECT</span><h3>Choose what people see.</h3><p>The director selects a connected channel in Studio, follows the action and adds scripture, announcements or other graphics to the program.</p></article>
+      <article class="journey-step"><span class="step-no">03 — SHARE</span><h3>Send the program live.</h3><p>Set the stream destination and key in Studio, then send the selected program to the platform where your audience is watching.</p></article>
+    </div></div></section>
+    <section class="section apps" id="studio"><div class="shell"><header class="apps-head" id="apps"><p class="eyebrow">LivCast Studio · Desktop</p><h2 class="section-title">A desktop production studio for your whole show.</h2><p class="section-copy">Bring Android phone feeds and supported cameras together on your desktop, then shape and stream the finished program.</p></header><div class="app-pair">
+      <article class="app"><div class="app-name"><i class="fa-solid fa-desktop"></i><h3>LivCast Studio</h3></div><p class="app-tag">Desktop · Advanced production and streaming</p><p>Studio combines Android phone feeds with supported DSLR, cinema and HD camera inputs. LivCast Studio connects supported cameras directly over HDMI or USB-C; some HDMI setups need compatible capture equipment. Prepare the program, manage audio and overlays, then stream to your selected destinations.</p></article>
+      <article class="app"><div class="app-name"><i class="fa-solid fa-display"></i><h3>Liv-Praise</h3></div><p class="app-tag">Church projection · LivCast Studio</p><p>Developed by LivCast Group, Liv-Praise is dedicated church projection software for presenting lyrics, scripture and service content in the room as part of the LivCast church production workflow.</p><a class="button outline" href="/liv-praise">Explore Liv-Praise</a></article>
+    </div></div></section>
 
-    <section class="contact" id="contact">
-      <div class="shell contact-card reveal">
-        <div class="contact-copy"><p class="eyebrow" style="color: white">Start a conversation</p><h2 class="display">Let's build the next frontier.</h2><p>Interested in membership, partnerships or investing in an Afrisoft project? Tell us where you want to begin.</p><p class="contact-direct">Prefer to email directly?<br><a href="mailto:ngowelak@gmail.com"><i class="fa-solid fa-envelope"></i>ngowelak@gmail.com</a></p></div>
-        <form class="contact-form" id="contact-form" action="https://formsubmit.co/ajax/ngowelak@gmail.com" method="POST">
-          <input type="hidden" name="_subject" value="New enquiry from Afrisoft.store">
-          <input type="hidden" name="_template" value="table">
-          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
-          <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required placeholder="Your full name"></div>
-          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
-          <div class="field full"><label for="interest">I'm interested in</label><select id="interest" name="interest" required><option value="">Choose one</option><option>Becoming a member</option><option>Partnering with Afrisoft</option><option>Investing in a project</option><option>General enquiry</option></select></div>
-          <div class="field full"><label for="message">Message</label><textarea id="message" name="message" rows="4" placeholder="Tell us a little about your idea"></textarea></div>
-          <button class="secondary-btn" type="submit"><span class="submit-label">Send enquiry</span> <i class="fa-solid fa-paper-plane"></i></button>
-          <div class="form-success" id="form-success" role="status"><i class="fa-solid fa-circle-check"></i>Thanks — your message has been sent to Afrisoft.</div>
-          <div class="form-error" id="form-error" role="alert"><i class="fa-solid fa-circle-exclamation"></i>We could not send your message. Please email ngowelak@gmail.com directly.</div>
-        </form>
+    <section class="section pricing" id="pricing" aria-labelledby="pricing-title"><div class="shell"><header class="pricing-head"><p class="eyebrow">Simple one-time pricing</p><h2 class="section-title" id="pricing-title">Choose the LivCast setup that fits your team.</h2><p class="section-copy">Four clear options for Android camera teams and Windows church productions.</p></header><div class="pricing-grid">
+      <article class="pricing-card"><p class="pricing-kicker">Android starter</p><h3>LivCast Mini Pro</h3><p class="pricing-price">Free</p><p class="pricing-platform">Android · 720p / 30 fps</p><ul><li>Camera up to 720p / 30fps with auto exposure</li><li>1-channel Director with basic overlays</li></ul><a class="pricing-cta" href="https://livecast-mini-pro.en.uptodown.com/android" target="_blank" rel="noopener noreferrer">Download Free</a></article>
+      <article class="pricing-card"><p class="pricing-kicker">Android license</p><h3>LivCast Camera + Director</h3><p class="pricing-price">$19 <span>one-time</span></p><p class="pricing-platform">LivCast Camera + Director</p><ul><li>Up to 4K and manual camera controls</li><li>Full 4-channel LivCast Director</li><li>KJV Scripture and overlays</li></ul><a class="pricing-cta" href="/contact?plan=android-pro" data-dodo-checkout="android-only">Get Android Pro</a></article>
+      <article class="pricing-card"><p class="pricing-kicker">Windows license</p><h3>LivCast Studio Desktop Only</h3><p class="pricing-price">$49 <span>one-time</span></p><p class="pricing-platform">Windows production control room</p><ul><li>Offline 66-book KJV Bible, Scribes lyrics and announcements</li><li>Up to 6 RTMP / RTMPS destinations</li><li>HDMI / USB-C capture and local recording</li></ul><a class="pricing-cta" href="/contact?plan=studio" data-dodo-checkout="studio-desktop">Get LivCast Studio</a></article>
+      <article class="pricing-card pricing-card-featured"><p class="pricing-badge">Best value · Save $9</p><p class="pricing-kicker">Desktop + Android</p><h3>LivCast Pro Bundle</h3><p class="pricing-price">$59 <span>one-time</span></p><p class="pricing-platform">Full LivCast Camera + Director + Studio</p><ul><li>Unlocks Windows Studio and the full Android toolkit</li><li>Offline scripture, Scribes and multi-camera production</li><li>One license for the combined workflow</li></ul><a class="pricing-cta" href="/contact?plan=pro-bundle" data-dodo-checkout="pro-bundle">Get Pro Bundle</a></article>
+    </div><p class="pricing-note">One-time purchase—no monthly fees. Regional Purchasing Power Parity (PPP) discounts are applied automatically at checkout.</p><p class="pricing-checkout-note">Secure checkout links are being configured. <a href="/contact">Contact LivCast Group</a> to purchase while checkout is prepared.</p></div></section>
+    <section class="section giving" id="downloads">
+      <div class="shell giving-grid"><section class="download-box" id="livcast-download" aria-labelledby="download-title"><div class="download-box-head"><div><p class="eyebrow">Choose your setup</p><h3 id="download-title">Get started with LivCast</h3></div><p>Download the official Windows release ZIP.</p></div><div class="download-products"><article class="download-product"><div class="download-product-icon"><img class="windows-icon" src="assets/windows.png" alt=""></div><div><h4>LivCast Studio</h4><p>Bring camera feeds, graphics and audio together in a Windows desktop production.</p><span class="download-meta">LivCast-Studio-Windows.zip · v1.0.1 · Size: 272.2 MB (259.6 MiB) · SHA-256: e3cec00d9f2ab3989ec2b82883666647f52633ec1d5d7a31aff6fb3b4be7ad7c</span></div><a class="download-link" href="https://github.com/ngowera/livcast-website/releases/download/release/LivCast-Studio-Windows.zip" aria-label="Download LivCast Studio for Windows"><i class="fa-solid fa-download" aria-hidden="true"></i> Download for <img class="windows-icon download-platform-icon" src="assets/windows.png" alt=""> Windows</a></article></div><p class="download-meta">Download and extract the ZIP to install LivCast Studio.</p></section></div></section>
+    <section class="section faq" id="faq"><div class="shell faq-layout"><div><p class="eyebrow">LIVCAST questions</p><h2 class="section-title">Know how the pieces fit.</h2></div><div class="faq-list">
+
+
+
+      <details><summary>Can I connect DSLR, cinema or HD cameras?</summary><p>Yes. LivCast Studio supports direct camera inputs over HDMI or USB-C. Some HDMI cameras need a compatible capture card or other capture equipment, and supported models depend on what your computer recognizes as a camera input.</p></details>
+      <details><summary>How many platforms can I stream to?</summary><p>LivCast Studio can send the Program output to up to six enabled destinations at once, including supported platform presets and custom RTMP. Your practical stream quality depends on your computer, network and the receiving platforms.</p></details>
+
+      <details><summary>Does LivCast Studio include recording?</summary><p>Yes. LivCast Studio includes local recording, whether you are live or offline.</p></details>
+      <details><summary>Are LivCast licenses a subscription?</summary><p>No. LivCast pricing is one-time with no monthly fees. Regional PPP discounts are applied automatically at checkout.</p></details>
+
+
+    </div></div></section>
+    <section class="section why-livcast" id="why-livcast" aria-labelledby="why-livcast-title">
+      <div class="shell">
+        <header class="why-livcast-header">
+          <p class="eyebrow">Why LivCast</p>
+          <h2 id="why-livcast-title">Built for how churches and communities actually broadcast.</h2>
+          <p class="why-livcast-intro">LivCast Studio helps churches and communities bring their camera crew into one show, put service content on screen, and let the director shape what people see.</p>
+        </header>
+
+        <div class="why-benefits">
+          <article class="why-benefit">
+            <span class="why-benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"></rect><circle cx="9.5" cy="12" r="2.5"></circle><path d="m16 10 5-3v10l-5-3"></path></svg></span>
+            <div><h3>Connect phones, DSLR and cinema cameras.</h3><p>Pair Android phones as remote camera sources. LivCast Studio connects supported DSLR, cinema and HD cameras directly to Studio over HDMI or USB-C. Some HDMI setups need compatible capture equipment.</p></div>
+          </article>
+          <article class="why-benefit">
+            <span class="why-benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H12v17H5.5A2.5 2.5 0 0 0 3 22z"></path><path d="M21 5.5A2.5 2.5 0 0 0 18.5 3H12v17h6.5A2.5 2.5 0 0 1 21 22z"></path><path d="M6.5 7H9M6.5 10H9m6 0h2.5"></path></svg></span>
+            <div><h3>Church and event tools built in.</h3><p>Search the complete offline 66-book KJV Bible, run lyrics and announcements as Scribes slide decks, and edit countdown, speaker and ministry overlays inside Studio.</p></div>
+          </article>
+          <article class="why-benefit">
+            <span class="why-benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"></rect><path d="M10 18h4M10 7l5 3-5 3z"></path></svg></span>
+            <div><h3>Run the show from a phone or tablet.</h3><p>LivCast Director switches between up to four camera channels, previews the program, and gives the director a Go Live control.</p></div>
+          </article>
+          <article class="why-benefit">
+            <span class="why-benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="2.5"></circle><circle cx="19" cy="5" r="2.5"></circle><circle cx="19" cy="19" r="2.5"></circle><path d="m7.3 10.8 9.4-4.6M7.3 13.2l9.4 4.6"></path></svg></span>
+            <div><h3>Connect cameras locally or remotely.</h3><p>Pair up to four Android cameras over Wi-Fi or USB, or connect across the Internet through Tailscale, a secure private network.</p></div>
+          </article>
+          <article class="why-benefit">
+            <span class="why-benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h16"></path><path d="m7 15 4-4 3 2 5-7"></path><circle cx="19" cy="6" r="1"></circle></svg></span>
+            <div><h3>Send one program to up to six destinations.</h3><p>Studio encodes the program once, publishes to up to six RTMP destinations, and lets each destination reconnect independently.</p></div>
+          </article>
+          <article class="why-benefit">
+            <span class="why-benefit-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"></rect><path d="M8 21h8m-4-4v4"></path><path d="M7 12V9m5 3V7m5 5v-2"></path></svg></span>
+            <div><h3>Monitor the production, not just the stream button.</h3><p>Local diagnostics show encoder frame rate, output bitrate, connection state and input or encoder warnings while the program is live.</p></div>
+          </article>
+        </div>
+
+        <div class="why-comparisons">
+          <h3 class="why-comparison-heading">Why choose LivCast?</h3>
+          <p class="why-comparison-subheading">See how familiar production platforms compare—and where LivCast adds a dedicated church workflow: phone-camera crews, service content and multi-destination streaming in one production.</p>
+          <div class="why-comparison-grid">
+            <article class="why-comparison-card">
+              <h3><button class="why-comparison-toggle" id="why-obs-toggle" type="button" aria-expanded="true" aria-controls="why-obs-details"><span>LivCast vs OBS Studio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></h3><a class="comparison-page-link" href="/livcast-vs-obs-studio">Read the full LivCast vs OBS Studio comparison</a>
+              <div class="why-comparison-body" id="why-obs-details" role="region" aria-labelledby="why-obs-toggle">
+                <dl class="why-comparison-details">
+                  <div><dt>What OBS Studio is</dt><dd>Open-source scene-based production with camera and media sources, Studio Mode preview, streaming, local recording, filters and transitions.</dd></div>
+                  <div><dt>LivCast Studio edge · Scripture</dt><dd>Search the offline KJV and show a verse beside live video from inside Studio. The service team can bring scripture into the program without building a separate scene or presentation workflow.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="why-comparison-card">
+              <h3><button class="why-comparison-toggle" id="why-prism-toggle" type="button" aria-expanded="true" aria-controls="why-prism-details"><span>LivCast vs PRISM Live Studio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></h3><a class="comparison-page-link" href="/livcast-vs-prism-live-studio">Read the full LivCast vs PRISM Live Studio comparison</a>
+              <div class="why-comparison-body" id="why-prism-details" role="region" aria-labelledby="why-prism-toggle">
+                <dl class="why-comparison-details">
+                  <div><dt>What PRISM Live Studio is</dt><dd>Desktop and mobile streaming with scenes, templates, widgets, chat and creator effects; desktop multistreaming and horizontal-plus-vertical output are also available.</dd></div>
+                  <div><dt>LivCast Studio edge · Camera connections</dt><dd>Bring up to four Android cameras into Studio over Wi-Fi, USB (ADB) or Tailscale, then direct them from a phone. LivCast Studio also connects supported DSLR, cinema and HD cameras directly over HDMI or USB-C; some HDMI setups need compatible capture equipment.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="why-comparison-card">
+              <h3><button class="why-comparison-toggle" id="why-restream-toggle" type="button" aria-expanded="true" aria-controls="why-restream-details"><span>LivCast vs Restream</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></h3><a class="comparison-page-link" href="/livcast-vs-restream">Read the full LivCast vs Restream comparison</a>
+              <div class="why-comparison-body" id="why-restream-details" role="region" aria-labelledby="why-restream-toggle">
+                <dl class="why-comparison-details">
+                  <div><dt>Restream strength · Cloud distribution</dt><dd>Restream routes a stream to connected social channels from its cloud service, with plans that scale by destination count.</dd></div>
+                  <div><dt>LivCast Studio edge · Church production</dt><dd>Produce locally with up to six RTMP outputs, up to four paired Android cameras, offline KJV scripture and Scribes slides.</dd></div>
+                </dl>
+              </div>
+            </article>
+            <article class="why-comparison-card">
+              <h3><button class="why-comparison-toggle" id="why-vmix-toggle" type="button" aria-expanded="true" aria-controls="why-vmix-details"><span>LivCast vs vMix</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></h3><a class="comparison-page-link" href="/livcast-vs-vmix">Read the full LivCast vs vMix comparison</a>
+              <div class="why-comparison-body" id="why-vmix-details" role="region" aria-labelledby="why-vmix-toggle">
+                <dl class="why-comparison-details">
+                  <div><dt>What vMix is</dt><dd>Multi-input live production with camera, NDI and media sources, recording, overlays, remote guest calls and editions that include 4K and instant replay.</dd></div>
+                  <div><dt>LivCast Studio edge · Service slides</dt><dd>Run lyrics and announcements as editable slide decks in Scribes, ready to bring into the live service. This gives the worship team a dedicated presentation workflow inside the production studio.</dd></div>
+                </dl>
+              </div>
+            </article>
+          </div>
+          <p class="why-compare-note">Feature summaries: <a href="https://restream.io/pricing/" target="_blank" rel="noopener noreferrer">Restream pricing</a> · <a href="https://obsproject.com/kb/OBS-Studio-Overview" target="_blank" rel="noopener noreferrer">OBS</a> · <a href="https://prismlive.com/en_us/desktop.html" target="_blank" rel="noopener noreferrer">PRISM</a> · <a href="https://www.vmix.com/software/features.aspx" target="_blank" rel="noopener noreferrer">vMix</a>. Competitor feature pages checked December 2026; features and plan limits can change. Product names are trademarks of their respective owners.</p>
+        </div>
+
+        <div class="why-livcast-actions">
+          <a class="button" href="#mini-pro">Explore LivCast Mini Pro</a>
+          <a class="button outline" href="#livcast-download"><img class="windows-icon" src="assets/windows.png" alt=""> Download LivCast Studio</a>
+        </div>
+        <p class="why-origin-note">Made in Malawi by LivCast Group. Built to bring people closer.</p>
       </div>
     </section>
-  </main>
-
-  <footer>
-    <div class="shell footer-row">
-      <a class="footer-brand" href="#top">AFRISOFT</a>
-      <div class="footer-links"><span>© <span id="year"></span> Afrisoft</span><a href="about.html">Company</a><a href="#kuphanda">Products</a><a href="#contact">Contact</a><a href="terms.html">Terms</a></div>
-      <div class="socials"><a href="https://chat.whatsapp.com/Ht6ePNMoHxuERBm84HO4Bh" target="_blank" rel="noopener" aria-label="Afrisoft on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a><a href="https://www.youtube.com/channel/UCRL4EVR-IULfQy4XwHM9nAQ" target="_blank" rel="noopener" aria-label="Afrisoft on YouTube"><i class="fa-brands fa-youtube"></i></a></div>
-    </div>
-  </footer>
-
-  <script>
-    const menuButton = document.querySelector('.menu-toggle');
-    const mobileMenu = document.getElementById('mobile-menu');
-
-    function setMenu(open) {
-      mobileMenu.classList.toggle('open', open);
-      document.body.classList.toggle('menu-open', open);
-      menuButton.setAttribute('aria-expanded', String(open));
-      menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-      menuButton.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
-    }
-
-    menuButton.addEventListener('click', () => setMenu(!mobileMenu.classList.contains('open')));
-    mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
-
-    document.querySelectorAll('.nav-dropdown').forEach(dropdown => {
-      const toggle = dropdown.querySelector('.dropdown-toggle');
-      toggle.addEventListener('click', event => {
-        event.stopPropagation();
-        const willOpen = !dropdown.classList.contains('open');
-        document.querySelectorAll('.nav-dropdown.open').forEach(item => {
-          item.classList.remove('open');
-          item.querySelector('.dropdown-toggle').setAttribute('aria-expanded', 'false');
-        });
-        dropdown.classList.toggle('open', willOpen);
-        toggle.setAttribute('aria-expanded', String(willOpen));
-      });
-    });
-    document.addEventListener('click', () => {
-      document.querySelectorAll('.nav-dropdown.open').forEach(item => {
-        item.classList.remove('open');
-        item.querySelector('.dropdown-toggle').setAttribute('aria-expanded', 'false');
-      });
-    });
-    document.addEventListener('keydown', event => {
-      if (event.key === 'Escape') {
-        setMenu(false);
-        document.querySelectorAll('.nav-dropdown.open').forEach(item => item.classList.remove('open'));
-      }
-    });
-
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    document.querySelectorAll('.product-tabs').forEach(tabGroup => {
-      const card = tabGroup.closest('.product-card');
-      const tabs = [...tabGroup.querySelectorAll('.product-tab')];
-      const title = card.querySelector('.story-title');
-      const feedback = card.querySelector('.tab-feedback');
-      const storyImage = card.querySelector('.story-image');
-      let activeIndex = 0;
-      let rotation;
-      let imageSwap;
-
-      tabs.forEach(tab => {
-        const preload = new Image();
-        preload.src = tab.dataset.image;
-      });
-
-      function activateStory(index, immediate = false) {
-        activeIndex = (index + tabs.length) % tabs.length;
-        const tab = tabs[activeIndex];
-
-        tabs.forEach((item, itemIndex) => {
-          const selected = itemIndex === activeIndex;
-          item.classList.toggle('active', selected);
-          item.setAttribute('aria-selected', String(selected));
-          item.tabIndex = selected ? 0 : -1;
-        });
-
-        title.textContent = tab.dataset.title;
-        feedback.textContent = tab.dataset.message;
-
-        window.clearTimeout(imageSwap);
-        if (immediate || reduceMotion) {
-          storyImage.src = tab.dataset.image;
-          storyImage.alt = tab.dataset.alt;
-          storyImage.classList.toggle('fit-contain', tab.dataset.fit === 'contain');
-          storyImage.classList.remove('switching');
-          return;
+    <script>
+      (()=>{
+        const mobile=matchMedia('(max-width:700px)');
+        const toggles=[...document.querySelectorAll('.why-comparison-toggle')];
+        function syncComparisonPanels(isMobile){
+          toggles.forEach(toggle=>{
+            const panel=document.getElementById(toggle.getAttribute('aria-controls'));
+            toggle.setAttribute('aria-expanded',String(!isMobile));
+            panel.hidden=isMobile;
+          });
         }
-
-        storyImage.classList.add('switching');
-        imageSwap = window.setTimeout(() => {
-          storyImage.src = tab.dataset.image;
-          storyImage.alt = tab.dataset.alt;
-          storyImage.classList.toggle('fit-contain', tab.dataset.fit === 'contain');
-          requestAnimationFrame(() => storyImage.classList.remove('switching'));
-        }, 220);
-      }
-
-      function stopRotation() {
-        window.clearInterval(rotation);
-      }
-
-      function startRotation() {
-        stopRotation();
-        if (!reduceMotion) rotation = window.setInterval(() => activateStory(activeIndex + 1), 6000);
-      }
-
-      tabs.forEach((tab, index) => {
-        tab.addEventListener('click', () => {
-          activateStory(index);
-          startRotation();
+        toggles.forEach(toggle=>{
+          toggle.addEventListener('click',()=>{
+            const expanded=toggle.getAttribute('aria-expanded')==='true';
+            toggle.setAttribute('aria-expanded',String(!expanded));
+            document.getElementById(toggle.getAttribute('aria-controls')).hidden=expanded;
+          });
         });
-        tab.addEventListener('keydown', event => {
-          if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+        syncComparisonPanels(mobile.matches);
+        mobile.addEventListener('change',event=>syncComparisonPanels(event.matches));
+      })();
+    </script>
+  </main>
+  <footer class="footer"><div class="shell"><div class="footer-bottom"><div class="footer-brand-group"><a class="brand" href="#top"><img src="assets/livcast-logo.png" alt="LivCast"></a><span class="footer-company">LivCast Group · Likuni, Lilongwe, Malawi · ngowelak@gmail.com<br>Payments are processed by Dodo Payments.</span><span>© <span id="year"></span> LivCast Group</span></div><nav class="footer-products" aria-label="Products"><span class="footer-group-title">Products</span><a href="#studio"><img class="windows-icon" src="assets/windows.png" alt=""> LivCast Studio</a><a href="#mini-pro">LivCast Mini Pro</a><a href="/liv-praise">Liv-Praise</a></nav><nav class="footer-resources" aria-label="Official Downloads and Press"><span class="footer-group-title">Official Downloads &amp; Press</span><a class="footer-community-link" href="https://chat.whatsapp.com/Ht6ePNMoHxuERBm84HO4Bh" target="_blank" rel="noopener noreferrer"><img src="assets/whatsapp-community-icon.png" alt=""> Join LivCast Community</a><a href="https://apkpure.com/livcast-mini-pro/com.afrisoft.livcastgo" target="_blank" rel="noopener noreferrer">APKPure</a><a href="https://livecast-mini-pro.en.uptodown.com/android" target="_blank" rel="noopener noreferrer">Uptodown</a><a href="https://youtube.com/shorts/u14XYrjFiyI?si=8qFKDxjwAeYu9GOE" target="_blank" rel="noopener noreferrer">MBC TV interview</a><a href="https://www.youtube.com/channel/UCRL4EVR-IULfQy4XwHM9nAQ" target="_blank" rel="noopener noreferrer">LivCast on YouTube</a></nav><div class="footer-page-nav"><nav class="footer-legals" aria-label="Comparison pages"><span class="footer-group-title">Compare</span><a href="/livcast-vs-restream">vs Restream</a><a href="/livcast-vs-prism-live-studio">vs PRISM</a><a href="/livcast-vs-obs-studio">vs OBS</a><a href="/livcast-vs-vmix">vs vMix</a></nav><nav class="footer-legals" aria-label="Legal"><span class="footer-group-title">Legal</span><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a><a href="/contact">Contact</a></nav></div></div></div></footer>
+  <dialog class="image-viewer" aria-label="Screenshot preview">
+    <button class="image-viewer-close" type="button" aria-label="Close image preview"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+    <img alt="">
+    <p class="image-viewer-caption"></p>
+  </dialog>
+  <script>
+    const mobileNav=document.querySelector('.mobile-nav'),menuButton=document.querySelector('.menu-button');
+    menuButton.addEventListener('click',()=>{const open=mobileNav.classList.toggle('open');document.body.classList.toggle('menu-open',open);menuButton.setAttribute('aria-expanded',String(open));menuButton.setAttribute('aria-label',open?'Close menu':'Open menu');menuButton.innerHTML=`<i class="fa-solid ${open?'fa-xmark':'fa-bars'}"></i>`;});
+    mobileNav.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{mobileNav.classList.remove('open');document.body.classList.remove('menu-open');menuButton.setAttribute('aria-expanded','false');menuButton.setAttribute('aria-label','Open menu');menuButton.innerHTML='<i class="fa-solid fa-bars"></i>'; }));
+    (()=>{
+      const track=document.querySelector('#homepage-cases-track');
+      const windowEl=document.querySelector('#homepage-cases-window');
+      const items=[...track.children],dots=document.querySelector('#homepage-cases-dots');
+      const head=document.querySelector('.homepage-cases-head');
+      const eyebrow=document.querySelector('#homepage-cases-eyebrow');
+      const title=document.querySelector('#homepage-cases-title');
+      const intro=document.querySelector('#homepage-cases-intro');
+      const stories=[
+        {eyebrow:'Wedding coverage',title:'Bring guests closer to the vows.',intro:'Add another camera position to the production, then let the director choose when that moment reaches the live program.'},
+        {eyebrow:'Multi-camera interviews',title:'Make every voice part of the conversation.',intro:'Studio brings the interview’s camera angles together, so the director can shape a clear, engaging view for everyone watching.'},
+        {eyebrow:'Volunteer-led events',title:'A small crew can tell a bigger story.',intro:'A volunteer can contribute another phone camera, while the production team brings each view into the live program.'}
+      ];
+      const pause=document.querySelector('#homepage-cases-pause');
+      const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+      let index=0,timer=null,storyTimer=null,paused=reduced.matches,awaitingChange=false;
+      function draw(){
+        const gap=parseFloat(getComputedStyle(track).gap)||0;
+        track.style.transform=`translateX(-${index*(windowEl.clientWidth+gap)}px)`;
+        [...dots.children].forEach((dot,i)=>{
+          dot.setAttribute('aria-current',String(i===index));
+          dot.setAttribute('aria-label',`Show use case ${i+1}${i===index?' (current)':''}`);
+        });
+      }
+      function syncStory(){
+        clearTimeout(storyTimer);awaitingChange=false;
+        eyebrow.textContent=stories[index].eyebrow;title.textContent=stories[index].title;intro.textContent=stories[index].intro;
+        head.classList.remove('is-switching');
+      }
+      function set(i){
+        index=(i+items.length)%items.length;clearTimeout(storyTimer);awaitingChange=true;
+        head.classList.add('is-switching');draw();storyTimer=setTimeout(syncStory,700);
+      }
+      function syncPause(){
+        pause.setAttribute('aria-pressed',String(paused));
+        pause.innerHTML=paused?'<i class="fa-solid fa-play"></i><span>Play</span>':'<i class="fa-solid fa-pause"></i><span>Pause</span>';
+      }
+      items.forEach((item,i)=>{const dot=document.createElement('button');dot.type='button';dot.className='dot';dot.addEventListener('click',()=>set(i));dots.append(dot);});
+      track.addEventListener('transitionend',event=>{if(event.target===track&&event.propertyName==='transform'&&awaitingChange)syncStory();});
+      function start(){clearInterval(timer);if(!paused)timer=setInterval(()=>set(index+1),2000);}
+      function toggle(){paused=!paused;syncPause();start();}
+      document.querySelector('#homepage-cases-prev').addEventListener('click',()=>set(index-1));
+      document.querySelector('#homepage-cases-next').addEventListener('click',()=>set(index+1));
+      pause.addEventListener('click',toggle);window.addEventListener('resize',draw);
+      document.addEventListener('visibilitychange',()=>document.hidden?clearInterval(timer):start());
+      reduced.addEventListener?.('change',event=>{if(event.matches&&!paused){paused=true;syncPause();start();}});
+      syncPause();draw();start();
+    })();
+    (()=>{
+      const viewer=document.querySelector('.image-viewer');
+      const preview=viewer.querySelector('img');
+      const caption=viewer.querySelector('.image-viewer-caption');
+      const closeButton=viewer.querySelector('.image-viewer-close');
+      let trigger=null;
+      document.querySelectorAll('.mini-pro-gallery .gallery-image-button').forEach(button=>{
+        button.addEventListener('click',()=>{
+          const image=button.querySelector('img');
+          trigger=button;
+          preview.src=button.dataset.full;
+          preview.alt=image.alt;
+          caption.textContent=button.closest('figure').querySelector('figcaption').textContent;
+          viewer.showModal();
+          closeButton.focus();
+        });
+      });
+      closeButton.addEventListener('click',()=>viewer.close());
+      viewer.addEventListener('click',event=>{
+        if(event.target===viewer)viewer.close();
+      });
+      document.addEventListener('keydown',event=>{
+        if(event.key==='Escape'&&viewer.open){
           event.preventDefault();
-          let next = activeIndex;
-          if (event.key === 'ArrowLeft') next -= 1;
-          if (event.key === 'ArrowRight') next += 1;
-          if (event.key === 'Home') next = 0;
-          if (event.key === 'End') next = tabs.length - 1;
-          activateStory(next);
-          tabs[activeIndex].focus();
-          startRotation();
-        });
+          viewer.close();
+        }
       });
-
-      card.addEventListener('mouseenter', stopRotation);
-      card.addEventListener('mouseleave', startRotation);
-      card.addEventListener('focusin', stopRotation);
-      card.addEventListener('focusout', event => {
-        if (!card.contains(event.relatedTarget)) startRotation();
-      });
-
-      activateStory(0, true);
-      startRotation();
-    });
-
-    const form = document.getElementById('contact-form');
-    form.addEventListener('submit', async event => {
-      event.preventDefault();
-      const submitButton = form.querySelector('button[type="submit"]');
-      const submitLabel = submitButton.querySelector('.submit-label');
-      const success = document.getElementById('form-success');
-      const error = document.getElementById('form-error');
-      success.classList.remove('show');
-      error.classList.remove('show');
-      submitButton.disabled = true;
-      submitLabel.textContent = 'Sending…';
-
-      try {
-        const payload = Object.fromEntries(new FormData(form).entries());
-        const response = await fetch(form.action, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const result = await response.json();
-        if (!response.ok || result.success === false || result.success === 'false') throw new Error('Form delivery failed');
-        success.classList.add('show');
-        form.reset();
-      } catch (sendError) {
-        error.classList.add('show');
-      } finally {
-        submitButton.disabled = false;
-        submitLabel.textContent = 'Send enquiry';
-      }
-    });
-
-    if (reduceMotion) {
-      document.querySelectorAll('.reveal').forEach(item => item.classList.add('visible'));
-    } else {
-      const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: .12 });
-      document.querySelectorAll('.reveal').forEach(item => observer.observe(item));
-    }
-
-    document.getElementById('year').textContent = new Date().getFullYear();
+      viewer.addEventListener('close',()=>trigger?.focus());
+    })();
+    document.querySelector('#year').textContent=new Date().getFullYear();
   </script>
 </body>
 </html>

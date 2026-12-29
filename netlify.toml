@@ -1,0 +1,13 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/paddle-webhook"
+  to = "/.netlify/functions/paddle-webhook"
+  status = 200
+
+[[redirects]]
+  from = "/api/activation-status"
+  to = "/.netlify/functions/activation-status"
+  status = 200
